@@ -77,7 +77,7 @@ parts.append(f'<tr><td bgcolor="#141414" style="background-color:#141414;padding
 if p13:
     parts.append(f'<tr><td bgcolor="#141414" style="background-color:#141414;padding:0 36px 32px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#FF5A1F" style="border-collapse:collapse;background-color:#FF5A1F;border-radius:18px"><tr><td style="padding:20px 24px">'
                  f'<div style="font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:#FFE3D6">Botijão P13 · última pesquisa da ANP</div>'
-                 f'<div style="font-size:52px;line-height:1;font-weight:900;color:#ffffff;letter-spacing:-1.5px;padding-top:6px">R$ {p13["v"]:.2f}'.replace(".", ",") +
+                 f'<div style="font-size:52px;line-height:1;font-weight:900;color:#ffffff;letter-spacing:-1.5px;padding-top:6px">R$ ' + f'{p13["v"]:.2f}'.replace(".", ",") +
                  f'</div><div style="font-size:13px;color:#ffffff;padding-top:8px">{nodate(E(p13.get("l", "")))}</div></td></tr></table></td></tr>')
 
 if top:
