@@ -542,6 +542,245 @@ table.dg .n0{color:var(--texto-3)}
   <div class="barra-txt"><span id="stamp">Atualizado em 28 nov 2026, 13h55 · ANP com preço mensal do P13 até out/2026, semanas até 08 a 14/11/2026 (as pesquisas de 15 a 21/11 e de 22 a 28/11 seguem sem leitura do P13 nas fontes consultadas; a imprensa registra alta de 0,25% na última semana e média de R$ 115,58 em novembro) e vendas até ago/2026</span><span>Fontes: ANP · Abegás · Sindigás · RI das empresas · imprensa setorial</span></div>
 </div>
 
+<!--BOLETIM:INICIO-->
+<style>
+#boletim .bo-mast{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;border-top:4px solid var(--laranja);border-bottom:1px solid var(--linha);padding:16px 0 18px;margin-bottom:18px}
+#boletim .bo-ed{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--texto-3)}
+#boletim .bo-lead{font-family:'Source Serif 4',Georgia,serif;font-size:clamp(21px,2.4vw,28px);line-height:1.25;margin:8px 0 0}
+#boletim .bo-lead b{color:var(--laranja);font-weight:600}
+#boletim .bo-3{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;counter-reset:b}
+#boletim .bo-3 li{counter-increment:b;display:grid;grid-template-columns:30px 1fr;gap:8px;font-size:13.5px;line-height:1.45}
+#boletim .bo-3 li::before{content:counter(b);font:800 20px Montserrat,sans-serif;color:var(--laranja);line-height:1}
+#boletim .bo-perf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
+#boletim .bo-perf>span{font-size:12px;font-weight:700;color:var(--texto-3);margin-right:4px}
+#boletim .bo-ind{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+#boletim .bo-i{background:var(--painel);border:1px solid var(--linha);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px}
+#boletim .bo-i small{font-size:11px;color:var(--texto-3);font-weight:600;line-height:1.3}
+#boletim .bo-i b{font-size:21px;font-variant-numeric:tabular-nums;line-height:1.1}
+#boletim .bo-i .d{font-size:11.5px;font-weight:700}
+#boletim .up{color:#2E8B57}#boletim .dn{color:#B23A1E}#boletim .eq{color:var(--texto-2)}
+#boletim .bo-i a{font-size:10.5px;color:var(--texto-3);margin-top:auto}
+#boletim .bo-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+#boletim .bo-list{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+#boletim .bo-it{border-left:3px solid var(--linha);padding:2px 0 2px 12px}
+#boletim .bo-it.risk{border-color:#B23A1E}#boletim .bo-it.opp{border-color:#2E8B57}#boletim .bo-it.watch{border-color:#E8A200}
+#boletim .bo-it h4{margin:0 0 3px;font-size:14px}
+#boletim .bo-it p{margin:0;font-size:12.8px;color:var(--texto-2);line-height:1.45}
+#boletim .bo-it .so{display:block;margin-top:4px;font-size:12.5px;color:var(--texto)}
+#boletim .bo-it .so::before{content:"→ ";color:var(--laranja);font-weight:800}
+#boletim .bo-src{font-size:11px;color:var(--texto-3)}
+#boletim .bo-src a{color:var(--texto-3)}
+#boletim .bo-tags{display:inline-flex;gap:4px;margin-left:6px;vertical-align:1px}
+#boletim .bo-tags i{font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--linha);border-radius:999px;padding:1px 6px;color:var(--texto-3)}
+#boletim .dim{opacity:.28}
+#boletim table.dg td{font-size:12.5px;vertical-align:top}
+#boletim table.dg td.sg{background:rgba(211,49,0,.06)}
+#boletim .bo-inov{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:8px}
+#boletim .bo-c{background:var(--painel);border:1px solid var(--linha);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+#boletim .bo-c.me{border-color:var(--laranja)}
+#boletim .bo-c h4{margin:0;font-size:14.5px;display:flex;justify-content:space-between;gap:6px}
+#boletim .bo-c h4 span{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-3)}
+#boletim .bo-c p{margin:0;font-size:12.8px;color:var(--texto-2);line-height:1.45}
+#boletim .bo-rec{counter-reset:r;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:8px}
+#boletim .bo-r{counter-increment:r;border-radius:14px;padding:14px;background:linear-gradient(135deg,rgba(211,49,0,.08),rgba(240,190,0,.10));border:1px solid var(--linha)}
+#boletim .bo-r::before{content:counter(r,decimal-leading-zero);display:block;font:800 24px Montserrat,sans-serif;color:var(--laranja)}
+#boletim .bo-r h4{margin:4px 0;font-size:14px}
+#boletim .bo-r p{margin:0;font-size:12.8px;color:var(--texto-2)}
+#boletim .bo-r .who{display:block;margin-top:6px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--laranja)}
+#boletim .bo-note{font-size:11.5px;color:var(--texto-3);margin:12px 0 0}
+#boletim .bo-new{display:none;margin:0 0 14px;padding:12px 16px;border-radius:14px;background:var(--painel);border:1px solid var(--linha);border-left:5px solid var(--laranja);font-size:13px}
+#boletim .bo-new.on{display:block}
+#boletim .bo-new b{color:var(--laranja)}
+#boletim .bo-new ul{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:3px}
+#boletim .bo-new a{color:inherit}
+#boletim .nv{display:inline-block;margin-left:6px;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--laranja);color:#fff;border-radius:999px;padding:1px 7px;vertical-align:2px}
+#boletim .cf{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.04em;border-radius:999px;padding:1px 7px;margin-right:6px;vertical-align:1px;color:#fff;white-space:nowrap}
+#boletim .cf-of{background:#2E7D5B}#boletim .cf-me{background:#2F5FA7}#boletim .cf-im{background:#7A7A7A}#boletim .cf-an{background:#D33100}
+#boletim .bo-i small .cf{display:table;margin:0 0 4px}
+#boletim .bo-leg{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:12px;color:var(--texto-2);margin-top:14px}
+#boletim .bo-fb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font-size:11.5px;color:var(--texto-3)}
+#boletim .bo-fb button{display:inline-flex;align-items:center;gap:3px;height:28px;padding:0 10px;border-radius:8px;border:1px solid var(--linha);background:transparent;color:var(--texto-2);font:600 11.5px Montserrat,sans-serif;cursor:pointer}
+#boletim .bo-fb button .ms{font-size:15px}
+#boletim .bo-fb button:hover{border-color:var(--laranja);color:var(--laranja)}
+#boletim .bo-fb.done button{display:none}
+#boletim .st{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+#boletim .st-a{background:rgba(232,162,0,.18);color:#8a5d00}#boletim .st-b{background:rgba(47,95,167,.15);color:#2F5FA7}#boletim .st-c{background:rgba(46,125,91,.15);color:#2E7D5B}
+#boletim .bo-eds{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+#boletim .bo-ed1{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;padding:10px;border:1px solid var(--linha);border-radius:12px}
+#boletim .bo-ed1 .n{font:800 22px Montserrat,sans-serif;color:var(--laranja);text-align:center}
+#boletim .bo-ed1 b{display:block;font-size:13.5px}
+#boletim .bo-ed1 small{font-size:12px;color:var(--texto-3)}
+#boletim .bo-ed1 a{font-size:12.5px;font-weight:700;color:var(--laranja)}
+#boletim .bo-sub{background:linear-gradient(135deg,#1d1d1f,#3a1a10 60%,#D33100 140%);color:#fff;border:0}
+#boletim .bo-sub h3{margin:0 0 6px;font-size:18px;color:#fff}
+#boletim .bo-sub p{margin:0 0 10px;font-size:13px;opacity:.85}
+#boletim .bo-sub ul{margin:0 0 12px;padding-left:18px;font-size:12.8px;opacity:.9;display:flex;flex-direction:column;gap:4px}
+#boletim .bo-sub .btn{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 16px;border-radius:10px;background:#F0BE00;color:#1d1d1f;font-weight:800;font-size:13.5px;text-decoration:none}
+#boletim .bo-sub .soon{display:inline-block;padding:8px 12px;border-radius:10px;border:1px dashed rgba(255,255,255,.5);font-size:12.5px}
+@media(max-width:1100px){#boletim .bo-ind{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){#boletim .bo-mast,#boletim .bo-cols{grid-template-columns:minmax(0,1fr)}#boletim .bo-ind{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="boletim">
+  <div class="sec-head"><div><div class="eyebrow">Boletim DSI · Disseminação Seletiva da Informação</div><h2>Boletim do <b>Radar</b></h2><p>A leitura da semana em uma página: o que mudou, o que importa, quem está fazendo melhor e o que a concorrência anda inovando. Escolha seu perfil para destacar o que é seu.</p></div></div>
+
+  <div class="bo-new" id="boNovo"></div>
+  <div class="bo-mast">
+    <div><div class="bo-ed" id="boEd"></div><p class="bo-lead" id="boLead"></p></div>
+    <ol class="bo-3" id="bo3"></ol>
+  </div>
+
+  <div class="bo-perf" id="boPerf"><span>Leitura para:</span></div>
+
+  <div class="panel"><p class="chart-title">Termômetro da semana</p><p class="chart-sub">Os números que mexeram, com a variação e a fonte.</p><div class="bo-ind" id="boInd" style="margin-top:8px"></div></div>
+
+  <div class="bo-cols">
+    <div class="panel"><p class="chart-title">Pontos de atenção</p><p class="chart-sub">Riscos e movimentos que pedem acompanhamento.</p><div class="bo-list" id="boAt"></div></div>
+    <div class="panel"><p class="chart-title">Oportunidades</p><p class="chart-sub">Onde a Supergasbras pode ganhar espaço.</p><div class="bo-list" id="boOp"></div></div>
+  </div>
+
+  <div class="panel" style="margin-top:16px"><p class="chart-title">Benchmark: quem faz melhor hoje</p><p class="chart-sub">Comparação por tema entre GLP e gás natural, com a posição da Supergasbras ao lado.</p><div class="dg-wrap"><table class="dg" id="boBench"></table></div></div>
+
+  <div class="panel" style="margin-top:16px"><p class="chart-title">O que a galera vem inovando</p><p class="chart-sub">O movimento mais recente de cada empresa. Detalhes completos na seção Inovação.</p><div class="bo-inov" id="boInov"></div></div>
+
+  <div class="panel" style="margin-top:16px"><p class="chart-title">Considerações do Radar</p><p class="chart-sub">Recomendações da análise para discutir com as áreas. São leituras do Radar, não decisões da empresa.</p><div class="bo-rec" id="boRec"></div></div>
+  <div class="panel" style="margin-top:16px"><p class="chart-title">Desdobramentos</p><p class="chart-sub">O que cada recomendação virou: status, responsável e próximo passo. Atualizado a pedido das áreas.</p><div class="dg-wrap"><table class="dg" id="boDesd"></table></div></div>
+
+  <div class="bo-cols">
+    <div class="panel"><p class="chart-title">Arquivo de edições</p><p class="chart-sub">Todas as edições do boletim, com a newsletter completa.</p><div class="bo-eds" id="boEds"></div></div>
+    <div class="panel bo-sub" id="boSub"></div>
+  </div>
+  <div class="bo-leg" id="boLeg"></div>
+  <p class="bo-note" id="boNote"></p>
+</section>
+<script>
+(()=>{
+const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const L=a=>a&&a.length?`<span class="bo-src">${a.map(([l,u])=>u.startsWith("#")?`<a href="${e(u)}">${e(l)}</a>`:`<a href="${e(u)}" target="_blank" rel="noopener">${e(l)} ↗</a>`).join(" · ")}</span>`:"";
+const B={
+ ed:"Edição de 29/11/2026 · semana de 23 a 29/11",
+ data:"29/11/2026",
+ lead:"O GLP segue estável em preço e <b>a Supergasbras sobe para 3º no market share</b>, mas o gás natural acelera nos prédios do interior e o biometano bate recorde. A disputa por condomínios agora é de serviço: leitura, prazo e transparência na conta.",
+ tres:[
+  "<b>Supergasbras em 3º</b> no GLP (21,49% em jan–mai/26), à frente da Nacional Gás, e com a melhor nota do Reclame Aqui entre as grandes de GLP (7,8).",
+  "<b>Gás natural ganha clientes:</b> as distribuidoras passaram de 4,8 para 5,1 milhões de clientes; Gasmig chegou a 125 mil e a Cigás ligou 66% acima da meta.",
+  "<b>Custo sobe em 2027:</b> o ICMS do GLP vai de R$ 1,47 para R$ 1,54 por quilo em 1º/02, inclusive no granel. É hora de preparar o síndico."
+ ],
+ perf:[["all","Todos"],["com","Comercial"],["cond","Condomínios"],["mkt","Marketing"],["dir","Diretoria"],["ops","Operações"]],
+ ind:[
+  {l:"P13 · média de novembro",v:"R$ 115,58",d:"+0,39% vs out",c:"up",s:[["ANP via imprensa","#noticias"]],p:["com","dir"]},
+  {l:"Supergasbras no market share",v:"21,49%",d:"3º lugar · era 4º em 2025",c:"up",s:[["Sindigás","#share"]],p:["dir","mkt","com"]},
+  {l:"Nota Reclame Aqui · Supergasbras",v:"7,8",d:"melhor entre as grandes de GLP",c:"up",s:[["Reclame Aqui","#reputacao"]],p:["dir","cond","mkt"]},
+  {l:"Clientes de gás natural no país",v:"5,1 mi",d:"eram 4,8 mi",c:"dn",s:[["Abegás","#noticias"]],p:["dir","cond","com"]},
+  {l:"Produção de biometano · jan–out",v:"+75,3%",d:"recorde em outubro",c:"eq",s:[["Abegás / ANP","#noticias"]],p:["dir","mkt"]},
+  {l:"ICMS do GLP a partir de 1º/02/27",v:"R$ 1,54/kg",d:"+4,8% · +R$ 0,91 por P13",c:"dn",s:[["Confaz","#precocond"]],p:["com","cond","dir"]}
+ ],
+ at:[
+  {k:"risk",t:"Gás natural entrando em cidades médias",x:"Gasmig tem 20 mil unidades já contratadas em obras; Naturgy multiplicou as ligações residenciais no interior de SP; Sergas e Cigás expandem rede no Nordeste e no Norte.",so:"Mapear bairros com obra de rede e blindar os condomínios de GLP a granel com contrato e serviço antes da chegada do duto.",s:[["Notícias","#noticias"],["Condomínios","#condominios"]],p:["com","cond","dir"]},
+  {k:"watch",t:"Petrobras pode voltar a distribuir GLP",x:"O retorno foi aprovado em 2025, sem modelo definido. Um concorrente com acesso direto ao produto mudaria a conta do mercado.",so:"Acompanhar fatos relevantes da Petrobras e o desenho de canal (revenda, granel ou só leilão).",s:[["Tendências","#tendencias"]],p:["dir"]},
+  {k:"watch",t:"Conta alta e falta de gás dominam as redes",x:"Nas redes, o morador reclama da conta estimada e do condomínio sem gás. Houve caso com a Supergasbras na Bahia em julho.",so:"Aviso de abastecimento para o síndico e alerta antes de cobrar por média.",s:[["Redes sociais","#redes"]],p:["mkt","cond","ops"]},
+  {k:"watch",t:"Resposta lenta no Reclame Aqui",x:"A Supergasbras leva 8 dias e 13 horas para responder; a Consigaz, 3 dias e 11 horas. A queixa mais citada da Supergasbras é demora na execução (13,9%).",so:"Meta de resposta em até 4 dias e prazo de execução visível no chamado.",s:[["Reputação","#reputacao"]],p:["ops","mkt","dir"]}
+ ],
+ op:[
+  {k:"opp",t:"BioGL e frota com biometano",x:"A Supergasbras é a única com BioGL certificado ISCC PLUS e já roda 9 caminhões com biometano (meta de 33 em 2026), num ano em que o biometano cresce 75%.",so:"Levar o BioGL a indústrias com meta de emissão e a condomínios com selo verde; usar a frota como prova.",s:[["Tendências","#tendencias"],["Inovação","#congeneres"]],p:["com","mkt","dir"]},
+  {k:"opp",t:"Reputação como argumento de venda",x:"Com 7,8 no Reclame Aqui, a Supergasbras supera Ultragaz (7,0), Copa Energia (6,9) e Nacional Gás (5,9), e o gás natural tem a Comgás em Regular (6,1).",so:"Usar a reputação nas propostas para síndicos e administradoras, com o índice de solução (82,1%).",s:[["Reputação","#reputacao"]],p:["com","cond","mkt"]},
+  {k:"opp",t:"Gás natural mais caro no Rio e estável em SP",x:"Na capital do RJ o residencial da CEG está em R$ 9,75/m³; no MS subiu até 8,2%. Onde a tarifa sobe, o GLP a granel com medição individual fica competitivo.",so:"Usar o comparativo da seção Preço Condomínio nas praças em que o gás natural subiu.",s:[["Preço Condomínio","#precocond"]],p:["com","cond"]},
+  {k:"opp",t:"TikTok e YouTube sem disputa no condomínio",x:"A Supergasbras é a única com TikTok divulgado no site e tem a presença mais completa do GLP nas redes (6 de 7). Nenhuma marca fala diretamente com o síndico em vídeo.",so:"Série curta para síndicos: conta explicada, prazo de entrega e troca de fornecedor sem susto.",s:[["Redes sociais","#redes"]],p:["mkt","cond"]},
+  {k:"opp",t:"Licitações de GLP abertas por estado",x:"Há editais de GLP e credenciamentos abertos em várias UFs, com valores e datas na seção Licitações.",so:"Filtrar a sua UF e checar os prazos da semana.",s:[["Licitações","#licitacoes"]],p:["com"]}
+ ],
+ bench:[
+  ["Velocidade de resposta","Consigaz: 3 dias e 11 horas e 100% respondidas","8 dias e 13 horas","Meta de 4 dias; prazo de execução visível no chamado",[["Reclame Aqui","https://www.reclameaqui.com.br/empresa/consigaz-distribuidora-de-gas/"]]],
+  ["Reputação","Compagas: 8,6 (Ótima, 100% de solução)","7,8 (Boa), líder entre as grandes de GLP","Subir o índice de solução de 82,1% para 90%",[["Reclame Aqui","https://www.reclameaqui.com.br/empresa/compagas-companhia-paranaense-de-gas/"]]],
+  ["Atendimento digital","Comgás: 94% digital; Consigaz resolve 5 em cada 10 casos com atendimento robótico","Apps Pedir Gás (4,6/4,7) e Minha Conta (4,0/4,8)","Autoatendimento para síndico: segunda via, consumo e agendamento",[["Consumidor Moderno","https://consumidormoderno.com.br/atendimento-digital-medidores-inteligentes-cx-comgas/"],["Mercado & Consumo","https://mercadoeconsumo.com.br/01/02/2024/inovacao/cinco-em-cada-dez-clientes-da-consigaz-resolvem-pendencias-com-atendimento-robotico/amp/"]]],
+  ["Oferta para condomínio","Ultragaz: Condomínio Inteligente com gás, energia elétrica e lavanderia","GLP a granel com medição individual e manutenção gratuita","Pacote multisserviço (BioGL + manutenção + segurança)",[["Abrainc","https://www.abrainc.org.br/conteudo-patrocinado/2024/06/17/ultragaz-centralidade-no-cliente-deve-ser-o-principal-motor-de-inovacao-para-o-mercado-de-energia-no-brasil"]]],
+  ["Rede revendedora digital","Nacional Gás: app Minha Revenda para mais de 6 mil revendas","Pedir Gás no consumidor final","Avaliar um app de gestão para a revenda Supergasbras",[["NeoFeed","https://neofeed.com.br/negocios/nacional-gas-cria-o-ifood-do-botijao-a-espera-do-boom-de-consumo-do-gas-de-cozinha/"]]],
+  ["Vídeo curto e marca","Ultragaz: “Energia no Beat” no TikTok, com recorde de lembrança","TikTok e YouTube ativos, 80 anos com Tati Machado","Levar a marca ao conteúdo de condomínio e economia",[["TikTok for Business","https://ads.tiktok.com/business/pt-BR/inspiration/ultragaz-branded-mission"]]],
+  ["Biometano e descarbonização","Comgás: Mercado Cativo Verde vende biometano direto à indústria","Único BioGL ISCC PLUS e frota com biometano","Transformar o BioGL em produto de catálogo para indústria e condomínio",[["Exame","https://exame.com/esg/comgas-cria-novo-modelo-regulado-para-venda-direta-de-biometano-em-sao-paulo/"]]]
+ ],
+ inov:[
+  {n:"Supergasbras",s:"GLP",me:1,t:"9 caminhões com biometano já rodando (meta de 33 em 2026) e o primeiro 100% biometano em dezembro; visão computacional no envase lê cada botijão em 0,45 s.",u:"https://cenarioenergia.com.br/2026/11/12/supergasbras-caminhoes-biometano-frota-2026/"},
+  {n:"Ultragaz",s:"GLP",t:"Condomínio Inteligente multienergia, biometano em posto de rodovia e energia elétrica no mercado livre; assistente virtual Ully.",u:"https://www.autodata.com.br/?p=139269"},
+  {n:"Copa Energia",s:"GLP",t:"Crédito analisado por IA, laboratório de mistura GLP e hidrogênio com a UFMS e inovação aberta (2º do setor no 100 Open Startups).",u:"https://www.baguete.com.br/noticias/copa-energia-automatiza-analise-de-credito-com-indicium-ai"},
+  {n:"Consigaz",s:"GLP",t:"Reposicionamento como empresa de energia, com dados, IA e agro como motores de crescimento (set/26).",u:"https://timesbrasil.com.br/empresas-e-negocios/consigaz-aposta-em-ia-dados-e-agro-para-ampliar-mercado/"},
+  {n:"Nacional Gás",s:"GLP",t:"App Minha Revenda, o “iFood do botijão”, e gêmeo digital das filiais para treinamento.",u:"https://neofeed.com.br/negocios/nacional-gas-cria-o-ifood-do-botijao-a-espera-do-boom-de-consumo-do-gas-de-cozinha/"},
+  {n:"Comgás",s:"GN",t:"Mercado Cativo Verde: venda direta de biometano e do atributo ambiental a indústrias e frotas, com aval da Arsesp.",u:"https://exame.com/esg/comgas-cria-novo-modelo-regulado-para-venda-direta-de-biometano-em-sao-paulo/"},
+  {n:"Naturgy",s:"GN",t:"Conta nova com Pix e expansão residencial no interior de SP; no grupo, agentes de IA generativa no atendimento.",u:"https://diariodorio.com/economia/2026/11/04/naturgy-muda-modelo-da-conta-de-gas-no-rio-veja-o-que-muda-na-fatura.html"},
+  {n:"Compagas",s:"GN",t:"Rede local de biometano em Londrina e Cambé, com meta de 15% de biometano no portfólio.",u:"https://www.parana.pr.gov.br/aen/Noticia/Parana-recebe-investimentos-e-rede-de-gas-tem-expansao-no-primeiro-semestre"}
+ ],
+ rec:[
+  {t:"Preparar o síndico para o ICMS de 2027",x:"Comunicar em dezembro o aumento de R$ 0,07 por quilo no granel, com simulação por apartamento. Evita a “conta que dispara” em fevereiro.",w:"Comercial · Condomínios",p2:["com","cond"]},
+  {t:"Defender as praças onde o duto está chegando",x:"Cruzar a carteira de condomínios com as obras de rede de Gasmig, Naturgy, Compagas e Sergas e antecipar renovação de contrato.",w:"Comercial · Diretoria",p2:["com","dir"]},
+  {t:"Cortar o tempo de resposta pela metade",x:"De 8 dias e 13 horas para até 4 dias, com o prazo de execução informado no primeiro contato. É o ponto fraco de uma reputação já líder.",w:"Operações · Atendimento",p2:["ops","dir"]},
+  {t:"Fazer do BioGL um produto de vitrine",x:"Casos com nome e número (Ortobras, frota com biometano) em LinkedIn, eventos de síndico e propostas industriais.",w:"Marketing · Comercial",p2:["mkt","com"]},
+  {t:"Ocupar o vídeo curto do condomínio",x:"Nenhuma marca fala com o síndico em vídeo. Série “conta explicada” e “síndico sem susto” no TikTok e no YouTube.",w:"Marketing",p2:["mkt","cond"]}
+ ],
+ // grau de confiança: of = fonte oficial (ANP, agência, governo) · me = mercado (Sindigás, Abegás, empresas, Reclame Aqui) · im = imprensa · an = análise do Radar
+ conf:{ind:["im","me","me","me","me","of"],at:["im","an","im","me"],op:["me","me","of","an","of"],bench:["me","me","me","me","im","im","me"],inov:["im","im","im","im","im","me","im","of"],rec:["an","an","an","an","an"]},
+ // desdobramentos das recomendações (Thiago atualiza status, responsável e próximo passo)
+ desd:[
+  {st:"A discutir",resp:"Comercial · Condomínios",prox:"Validar a simulação por apartamento antes de dezembro"},
+  {st:"A discutir",resp:"Comercial · Diretoria",prox:"Cruzar a carteira com as obras de rede"},
+  {st:"A discutir",resp:"Operações · Atendimento",prox:"Definir a meta de resposta"},
+  {st:"A discutir",resp:"Marketing · Comercial",prox:"Escolher os dois primeiros casos"},
+  {st:"A discutir",resp:"Marketing",prox:"Roteiro do primeiro vídeo"}
+ ],
+ // arquivo de edições (mais nova primeiro)
+ eds:[{n:1,d:"2026-11-29",dl:"29/11/2026",t:"Supergasbras sobe para 3º e o gás natural acelera nos prédios",u:"newsletter/2026-11-29.html"}],
+ // link do formulário de inscrição (preencher quando o formulário for publicado)
+ sub:""
+};
+const $=id=>document.getElementById(id);
+const ED=B.eds[0],EDK="e"+ED.n;
+const ls={get(k){try{return localStorage.getItem(k)}catch(x){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(x){}}};
+const ssn={get(k){try{return sessionStorage.getItem(k)}catch(x){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(x){}}};
+const CFN={of:"Fonte oficial",me:"Mercado",im:"Imprensa",an:"Análise do Radar"};
+const cf=k=>k?`<span class="cf cf-${k}" title="${CFN[k]}">${CFN[k]}</span>`:"";
+// novidades desde a última visita
+let prev=ssn.get("bo-prev");if(prev===null){prev=ls.get("bo-last")||"";ssn.set("bo-prev",prev)}
+ls.set("bo-last",new Date().toISOString());
+const isNew=d=>prev&&d>prev.slice(0,10);
+const nv=d=>isNew(d)?'<span class="nv">novo</span>':"";
+$("boEd").innerHTML=`Edição nº ${ED.n} · ${e(B.ed.replace(/^Edição de /,""))}${nv(ED.d)}`;$("boLead").innerHTML=B.lead;$("bo3").innerHTML=B.tres.map(x=>`<li><span>${x}</span></li>`).join("");
+const tg={com:"Comercial",cond:"Condomínios",mkt:"Marketing",dir:"Diretoria",ops:"Operações"};
+const tags=p=>`<span class="bo-tags">${(p||[]).map(k=>`<i>${tg[k]}</i>`).join("")}</span>`;
+const voted=id=>ls.get("bo-fb-"+EDK+"-"+id);
+const fb=id=>`<div class="bo-fb ${voted(id)?"done":""}" data-id="${id}"><span class="q">${voted(id)?"Obrigado pela avaliação.":"Isso foi útil?"}</span><button data-v="s"><span class="ms">thumb_up</span>Sim</button><button data-v="n"><span class="ms">thumb_down</span>Não</button></div>`;
+$("boInd").innerHTML=B.ind.map((x,i)=>`<div class="bo-i" data-p="${x.p.join(" ")}"><small>${cf(B.conf.ind[i])}${e(x.l)}</small><b>${e(x.v)}</b><span class="d ${x.c}">${e(x.d)}</span>${L(x.s)}</div>`).join("");
+const it=(x,i,g)=>`<div class="bo-it ${x.k}" data-p="${x.p.join(" ")}"><h4>${e(x.t)}${nv(ED.d)}${tags(x.p)}</h4><p>${cf(B.conf[g][i])}${e(x.x)}<span class="so">${e(x.so)}</span></p>${L(x.s)}${fb(g+(i+1))}</div>`;
+$("boAt").innerHTML=B.at.map((x,i)=>it(x,i,"at")).join("");$("boOp").innerHTML=B.op.map((x,i)=>it(x,i,"op")).join("");
+$("boBench").innerHTML=`<tr><th>Tema</th><th>Quem faz melhor</th><th>Supergasbras hoje</th><th>Próximo passo sugerido</th></tr>`+B.bench.map((r,i)=>`<tr><td><b>${e(r[0])}</b></td><td>${cf(B.conf.bench[i])}${e(r[1])}<br>${L(r[4])}</td><td class="sg">${e(r[2])}</td><td>${e(r[3])}</td></tr>`).join("");
+$("boInov").innerHTML=B.inov.map((c,i)=>`<div class="bo-c ${c.me?"me":""}"><h4>${e(c.n)}<span>${c.s==="GN"?"Gás natural":"GLP"}</span></h4><p>${cf(B.conf.inov[i])}${e(c.t)}</p><span class="bo-src"><a href="${e(c.u)}" target="_blank" rel="noopener">Fonte ↗</a> · <a href="#congeneres">mais em Inovação</a></span></div>`).join("");
+$("boRec").innerHTML=B.rec.map((r,i)=>`<div class="bo-r" data-p="${r.p2.join(" ")}"><h4>${e(r.t)}</h4><p>${e(r.x)}</p><span class="who">${e(r.w)}</span>${fb("rec"+(i+1))}</div>`).join("");
+const stc=s=>/conclu/i.test(s)?"st-c":/andamento/i.test(s)?"st-b":"st-a";
+$("boDesd").innerHTML=`<tr><th>Recomendação</th><th>Status</th><th>Responsável</th><th>Próximo passo</th></tr>`+B.rec.map((r,i)=>{const d=B.desd[i]||{};return `<tr><td><b>${String(i+1).padStart(2,"0")}</b> ${e(r.t)}</td><td><span class="st ${stc(d.st)}">${e(d.st||"A discutir")}</span></td><td>${e(d.resp||"—")}</td><td>${e(d.prox||"—")}</td></tr>`}).join("");
+$("boEds").innerHTML=B.eds.map(x=>`<div class="bo-ed1"><span class="n">${x.n}</span><div><b>${e(x.t)}</b><small>${e(x.dl)}</small><br><a href="${e(x.u)}" target="_blank" rel="noopener">Ler a newsletter ↗</a></div></div>`).join("");
+$("boSub").innerHTML=`<h3>Receba o boletim por e-mail</h3><p>Escolha sua área, os estados e os temas que acompanha. Você recebe só o que é seu.</p><ul><li>Boletim semanal, toda segunda de manhã</li><li>Alertas no mesmo dia: reajuste na sua UF, edital de GLP, notícia com a Supergasbras</li><li>Cancelamento a qualquer momento</li></ul>${B.sub?`<a class="btn" href="${e(B.sub)}" target="_blank" rel="noopener"><span class="ms">mail</span>Quero receber</a>`:'<span class="soon">Inscrições abrem em breve</span>'}`;
+$("boLeg").innerHTML="<b>Grau de confiança:</b> "+Object.keys(CFN).map(k=>cf(k)).join("")+'<span>Toda informação traz o link da fonte; “Análise do Radar” é leitura própria para discussão.</span>';
+$("boNote").innerHTML=`Boletim de ${e(B.data)}, feito com os dados das seções do Radar (cada item leva à seção ou à fonte). As recomendações são leituras da análise para discussão interna.`;
+// avaliação "Isso foi útil?" (contador público Abacus; no Claude fica só registrada no navegador)
+document.getElementById("boletim").addEventListener("click",ev=>{const b=ev.target.closest(".bo-fb button");if(!b)return;const w=b.closest(".bo-fb"),id=w.dataset.id,v=b.dataset.v;
+  ls.set("bo-fb-"+EDK+"-"+id,v);w.classList.add("done");w.querySelector(".q").textContent="Obrigado pela avaliação.";
+  fetch(`https://abacus.jasoncameron.dev/hit/radardomercado-sgb/bo-${EDK}-${id}-${v}`).catch(()=>{})});
+// perfil lembrado
+const P=$("boPerf");P.insertAdjacentHTML("beforeend",B.perf.map(([k,l])=>`<button class="chip" data-k="${k}">${l}</button>`).join(""));
+const setP=k=>{P.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.k===k));document.querySelectorAll("#boletim [data-p]").forEach(n=>n.classList.toggle("dim",k!=="all"&&!n.dataset.p.split(" ").includes(k)))};
+setP(ls.get("bo-perf")||"all");
+P.addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;ls.set("bo-perf",b.dataset.k);setP(b.dataset.k)});
+// faixa de novidades (usa as notícias do Radar, carregadas depois)
+function novidades(){
+  const box=$("boNovo");let N=[];try{N=typeof NEWS!=="undefined"?NEWS:[]}catch(x){}
+  if(!prev){box.innerHTML=`<b>Bem-vindo ao Radar.</b> A partir da próxima visita, aqui aparece o que entrou desde a última vez que você passou por aqui.`;box.classList.add("on");return}
+  const p10=prev.slice(0,10),nn=N.filter(n=>n.d>p10).sort((a,b)=>a.d<b.d?1:-1),bn=ED.d>p10;
+  const dt=new Date(prev),lbl=isNaN(dt)?"":dt.toLocaleDateString("pt-BR")+" às "+dt.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+  if(!nn.length&&!bn){box.innerHTML=`Nada novo desde sua última visita (${e(lbl)}).`;box.classList.add("on");return}
+  box.innerHTML=`<b>Desde sua última visita</b> (${e(lbl)}): ${bn?"nova edição do boletim · ":""}${nn.length} ${nn.length===1?"notícia nova":"notícias novas"}.`+(nn.length?`<ul>${nn.slice(0,5).map(n=>`<li><a href="#noticias">${e(n.t)}</a> <span class="bo-src">· ${e(n.dl)}</span></li>`).join("")}</ul>`:"");box.classList.add("on");
+}
+if(document.readyState==="complete")novidades();else addEventListener("load",novidades);
+const rail=document.querySelector("nav.rail"),ref=rail&&rail.querySelector('a[href="#visao"]');
+if(ref&&!rail.querySelector('a[href="#boletim"]')){const a=document.createElement("a");a.href="#boletim";a.setAttribute("data-nav","");a.title="Boletim DSI";a.innerHTML='<span class="pill"><span class="ms">newspaper</span></span>Boletim';ref.after(a)}
+})();
+</script>
+<!--BOLETIM:FIM-->
+
 <!-- KPIs -->
 <section>
   <div class="grid g-kpi" id="kpis"></div>
