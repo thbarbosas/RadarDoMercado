@@ -539,7 +539,7 @@ table.dg .n0{color:var(--texto-3)}
   <div class="hl"></div>
   <p>GLP e gás natural lado a lado: quem cresce, quem investe e o que muda no mercado, com dados públicos.</p>
   <svg class="barra" viewBox="0 0 1200 86" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 380 40, 620 6, 1200 2 L1200 86 L0 86 Z" fill="#D33100"/></svg>
-  <div class="barra-txt"><span id="stamp">Atualizado em 29 nov 2026, 07h50 · ANP com preço mensal do P13 até out/2026, semanas até 08 a 14/11/2026 (as pesquisas de 15 a 21/11 e de 22 a 28/11 seguem sem leitura do P13 nas fontes consultadas; a imprensa registra alta de 0,25% na última semana e média de R$ 115,58 em novembro) e vendas até ago/2026</span><span>Fontes: ANP · Abegás · Sindigás · RI das empresas · imprensa setorial</span></div>
+  <div class="barra-txt"><span id="stamp">Atualizado em 29 nov 2026, 13h50 · ANP com preço mensal do P13 até out/2026 e semanas até 22 a 28/11/2026 (média nacional de R$ 115,58, lida na imprensa; a pesquisa de 15 a 21/11 segue sem leitura do P13 nas fontes consultadas) e vendas até ago/2026</span><span>Fontes: ANP · Abegás · Sindigás · RI das empresas · imprensa setorial</span></div>
 </div>
 
 <!--BOLETIM:INICIO-->
@@ -1596,6 +1596,7 @@ if(document.readyState==="complete")setTimeout(start,300);else addEventListener(
    tema: mercado | regulacao | expansao | resultados | sustentabilidade | comunicacao | social
    ========================================================= */
 const NEWS = [
+ {d:"2026-11-29",dl:"29 nov 2026",seg:"GLP",uf:"MS",tema:"precos",co:"ANP",t:"Botijão em MS custa 9,2% acima da média nacional na pesquisa de 22 a 28/11",s:"O P13 saiu em média por R$ 126,26 nas 32 revendas pesquisadas em Mato Grosso do Sul, contra R$ 115,58 na média do país (3.121 revendas). Três Lagoas teve a maior média (R$ 134,44, com preços de R$ 125 a R$ 160), seguida de Corumbá (R$ 133,33), Ponta Porã (R$ 123) e Dourados (R$ 121,50); a pesquisa não trouxe preço para Campo Grande. No país, as maiores médias foram de RR (R$ 144,45), TO (R$ 133,84) e AP (R$ 132,43).",src:"Correio do Estado · 29/11/26",u:"https://correiodoestado.com.br/economia/2026/11/29/botijao-de-gas-custa-9-acima-da-media-nacional-em-mato-grosso-do-sul.html",cli:["residencial"]},
  {d:"2026-11-28",dl:"28 nov 2026",seg:"GLP",uf:"RS",tema:"precos",co:"ANP",t:"Botijão cai em Alegrete e fica abaixo das médias do RS e do Brasil",s:"Na pesquisa da ANP de 22 a 28/11, o P13 saiu em média por R$ 114,28 em Alegrete, R$ 1,72 a menos que na semana anterior. A média gaúcha ficou em R$ 118,49 e a nacional em R$ 115,58; as sete revendas pesquisadas cobravam de R$ 110 a R$ 120.",src:"Alegrete Tudo · 28/11/26",u:"https://www.alegretetudo.com.br/gas-de-cozinha-em-alegrete-custa-r-11428-abaixo-da-media-do-rs/",cli:["residencial"]},
  {d:"2026-11-26",dl:"26 nov 2026",seg:"GN",uf:"SP",tema:"mercado",co:"Compass / Comgás / Compagas",t:"Cosan troca diretoria financeira na Compass e na Comgás",s:"Demétrio Magalhães, hoje CEO da trading Edge, vira CFO da Compass em 4 de janeiro; Marcos Guilherme Fernandes assume como CFO da Comgás no lugar de Thiago da Fonseca. Eudis Furtado Filho deixa a presidência da Compagas para comandar a Edge. A Cosan mantém 76% da Compass.",src:"LatinFinance · 26/11/26",u:"https://latinfinance.com/daily-brief/2026/11/26/cosan-reshuffles-management-at-gas-arm/"},
  {d:"2026-11-28",dl:"28 nov 2026",seg:"GN",uf:"AM",tema:"expansao",co:"Cigás",t:"Cigás liga mais de 7,1 mil novas unidades de gás natural em dez meses, 66% acima da meta do ano",s:"Até outubro, a distribuidora do Amazonas somou mais de 7,1 mil novas unidades consumidoras, contra meta de 4.324 para 2026 no Plano de Negócios 2026-2030. A base chegou a 35.924 unidades, com projeção de 52.246 em 2030, e o consumo do segmento comercial cresceu 6,30% de janeiro a outubro sobre 2025.",src:"Fato Amazônico · 28/11/26",u:"https://fatoamazonico.com.br/cigas-alcanca-mais-de-71-mil-novas-unidades-consumidoras-de-gas-natural-em-dez-meses/",cli:["residencial","comercial"]},
@@ -1788,7 +1789,8 @@ const PRICE = [
  {d:"2026-09-15",v:114.33,l:"set/26 · média mensal oficial"},
  {d:"2026-10-15",v:114.73,l:"out/26 · média mensal oficial"},
  {d:"2026-11-07",v:115.21,l:"semana de 01 a 07/11/26 · pesquisa semanal ANP",m:true},
- {d:"2026-11-14",v:115.33,l:"semana de 08 a 14/11/26 · pesquisa semanal ANP",m:true}
+ {d:"2026-11-14",v:115.33,l:"semana de 08 a 14/11/26 · pesquisa semanal ANP",m:true},
+ {d:"2026-11-28",v:115.58,l:"semana de 22 a 28/11/26 · pesquisa semanal ANP (via Correio do Estado e Alegrete Tudo)",m:true}
 ];
 const COMP = {m:["Produtor","ICMS","Distribuição","Revenda"],a:[38.38,19.11,22.17,30.65],b:[36.41,19.11,25.88,33.33],u:"R$",la:"jan/26",lb:"out/26"};
 const COMP_M = {m:["jan","fev","mar","abr","mai","jun","jul","ago","set","out"],prod:[38.38,36.21,36.71,37.91,36.27,36.41,36.39,36.17,36.13,36.41],dist:[22.17,24.19,22.95,25.51,25.98,24.79,24.02,23.72,25.09,25.88],rev:[30.65,30.49,31.38,31.16,33.35,34.21,34.71,34.90,34.00,33.33],fin:[110.31,110.00,110.15,113.69,114.71,114.52,114.22,113.90,114.33,114.73]};
