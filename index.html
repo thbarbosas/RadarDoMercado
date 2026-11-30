@@ -2890,4 +2890,45 @@ addEventListener("scroll",hideTip,{passive:true});
 </body>
 </html>
 
+<!--GTRAD:INICIO-->
+<style>
+.lang-sw{flex:none;display:flex;align-items:center;gap:2px;margin-left:8px;padding:3px;border-radius:999px;background:var(--painel-2);border:1px solid var(--linha)}
+.lang-sw button{all:unset;cursor:pointer;display:flex;align-items:center;gap:5px;height:30px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.3px;color:var(--texto-2)}
+.lang-sw button .fl{font-size:15px;line-height:1}
+.lang-sw button.on{background:var(--laranja);color:#fff}
+.lang-sw button:focus-visible{outline:2px solid var(--laranja);outline-offset:2px}
+@media(max-width:900px){.lang-sw button .fl{display:none}.lang-sw button{padding:0 8px}}
+@media(max-width:600px){.lang-sw{margin-left:4px;padding:2px}.lang-sw button{height:28px;padding:0 9px;font-size:11px}.lang-sw button:not(.on){display:none}.lang-sw button.on::after{content:"▾";margin-left:3px;font-size:9px}}
+#gt_el,.goog-te-banner-frame,iframe.skiptranslate,.VIpgJd-ZVi9od-ORHb-OEVmcd,#goog-gt-tt,.goog-te-balloon-frame,.VIpgJd-ZVi9od-aZ2wEe-wOHMyf{display:none!important}
+body{top:0!important;position:static!important}
+.goog-text-highlight,font[style]{background:none!important;box-shadow:none!important}
+</style>
+<div id="gt_el"></div>
+<script>
+(function(){
+ const LS=[["pt","🇧🇷","PT"],["en","🇺🇸","EN"],["es","🇪🇸","ES"]];
+ function cur(){const m=document.cookie.match(/googtrans=\/pt\/(\w+)/);return m&&m[1]!=="pt"?m[1]:"pt"}
+ function setCk(v){const h=location.hostname,parts=h.split(".");const doms=["",h];if(parts.length>2)doms.push("."+parts.slice(-2).join("."));
+  doms.forEach(d=>{const dd=d?";domain="+d:"";document.cookie="googtrans="+(v?"/pt/"+v:"")+";path=/"+dd+(v?"":";expires=Thu, 01 Jan 1970 00:00:00 GMT")})}
+ function go(l){
+  if(l===cur())return;
+  if(l==="pt"){setCk(null);location.reload();return}
+  setCk(l);
+  const c=document.querySelector(".goog-te-combo");
+  if(c){c.value=l;c.dispatchEvent(new Event("change"));mark()}else location.reload()}
+ // ícones e marcas não devem ser traduzidos
+ function protect(root){(root||document).querySelectorAll(".ms,.material-symbols-outlined,.brand b,.lang-sw").forEach(e=>{if(!e.classList.contains("notranslate")){e.classList.add("notranslate");e.setAttribute("translate","no")}})}
+ protect();new MutationObserver(()=>protect()).observe(document.body,{childList:true,subtree:true});
+ const sw=document.createElement("div");sw.className="lang-sw notranslate";sw.setAttribute("translate","no");sw.setAttribute("role","group");sw.setAttribute("aria-label","Idioma / Language / Idioma");
+ LS.forEach(([c,f,t])=>{const b=document.createElement("button");b.type="button";b.dataset.l=c;b.title={pt:"Português (Brasil)",en:"English (US)",es:"Español"}[c];b.innerHTML='<span class="fl">'+f+'</span>'+t;
+  b.onclick=()=>{if(matchMedia("(max-width:600px)").matches&&b.classList.contains("on")){const i=LS.findIndex(x=>x[0]===c);go(LS[(i+1)%3][0])}else go(c)};sw.appendChild(b)});
+ function mark(){const l=cur();sw.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));document.documentElement.lang=l==="pt"?"pt-BR":l}
+ const tb=document.getElementById("themeBtn");if(tb)tb.parentNode.insertBefore(sw,tb);else document.body.prepend(sw);
+ mark();
+ window.gtInit=function(){new google.translate.TranslateElement({pageLanguage:"pt",includedLanguages:"pt,en,es",autoDisplay:false},"gt_el")};
+ const s=document.createElement("script");s.src="https://translate.google.com/translate_a/element.js?cb=gtInit";s.async=true;document.body.appendChild(s);
+})();
+</script>
+<!--GTRAD:FIM-->
+
 </body></html>
