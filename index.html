@@ -1539,6 +1539,115 @@ if(ref&&!document.querySelector('nav.rail a[href="#utilities"]')){const a=docume
 })();
 </script>
 <!--UTILITIES:FIM-->
+<!--PDD:INICIO-->
+<style>
+#pdd .pd-intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;margin-bottom:22px}
+#pdd .pd-box{background:var(--painel);border:1px solid var(--linha);border-radius:var(--raio-card,16px);padding:18px}
+#pdd .pd-box h4{margin:0 0 6px;font-size:15px}
+#pdd .pd-box p{margin:0;font-size:12.8px;color:var(--texto-2);line-height:1.5}
+#pdd .pd-alert{background:var(--laranja);color:#fff;border-radius:var(--raio-card,16px);padding:18px;display:flex;flex-direction:column;gap:8px}
+#pdd .pd-alert b{font-size:26px;line-height:1}
+#pdd .pd-alert span{font-size:13px;line-height:1.45}
+#pdd .pd-alert small{font-size:11px;opacity:.9}
+#pdd .pd-alert a{color:#fff}
+#pdd .pd-h3{font-size:17px;margin:24px 0 4px}
+#pdd .pd-sub{font-size:13px;color:var(--texto-2);margin:0 0 14px}
+#pdd .pd-chart{background:var(--painel);border:1px solid var(--linha);border-radius:var(--raio-card,16px);padding:18px;display:flex;flex-direction:column;gap:12px}
+#pdd .pd-row{display:grid;grid-template-columns:200px minmax(0,1fr) 70px;gap:12px;align-items:center;font-size:13px}
+#pdd .pd-row .lb{font-weight:700}
+#pdd .pd-row .lb small{display:block;font-weight:500;font-size:11px;color:var(--texto-3)}
+#pdd .pd-bar{height:14px;background:var(--bg,#f3f3f3);border-radius:999px;overflow:hidden;border:1px solid var(--linha)}
+#pdd .pd-bar i{display:block;height:100%;border-radius:999px}
+#pdd .pd-row .v{font-weight:800;text-align:right}
+#pdd .pd-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:12.8px;background:var(--painel);border:1px solid var(--linha);border-radius:var(--raio-card,16px);overflow:hidden}
+#pdd .pd-tbl th{text-align:left;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--texto-3);padding:10px 12px;border-bottom:1px solid var(--linha);background:var(--bg,#fafafa)}
+#pdd .pd-tbl td{padding:11px 12px;border-bottom:1px solid var(--linha);vertical-align:top;color:var(--texto-2);line-height:1.45}
+#pdd .pd-tbl tr:last-child td{border-bottom:none}
+#pdd .pd-tbl td b{color:var(--texto-1,inherit)}
+#pdd .pd-tbl a{color:var(--texto-3);font-size:11px}
+#pdd .pd-seg{font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:2px 8px;color:#fff;white-space:nowrap}
+#pdd .s-en{background:#6B6B6B}#pdd .s-gn{background:#2F6FB0}#pdd .s-glp{background:var(--laranja)}#pdd .s-ag{background:#2E8B57}
+#pdd .up{color:#B23A1E;font-weight:800}#pdd .dn{color:#2E8B57;font-weight:800}#pdd .eq{color:var(--texto-3);font-weight:800}
+#pdd .pd-wrap{overflow-x:auto}
+#pdd .pd-lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+#pdd .pd-l{border:1px solid var(--laranja);border-radius:var(--raio-card,16px);padding:16px;background:var(--painel);display:flex;flex-direction:column;gap:7px}
+#pdd .pd-l h4{margin:0;font-size:15px}
+#pdd .pd-l p{margin:0;font-size:12.8px;color:var(--texto-2);line-height:1.45}
+#pdd .pd-l .ref{font-size:11.5px;color:var(--texto-3)}
+#pdd .pd-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+#pdd .pd-k{background:var(--painel);border:1px solid var(--linha);border-radius:14px;padding:12px 14px}
+#pdd .pd-k b{display:block;font-size:22px;color:var(--laranja)}
+#pdd .pd-k span{font-size:12px;color:var(--texto-2)}
+#pdd .pd-note{font-size:11.5px;color:var(--texto-3);margin-top:18px;line-height:1.5}
+@media(max-width:800px){#pdd .pd-intro{grid-template-columns:1fr}#pdd .pd-row{grid-template-columns:120px minmax(0,1fr) 56px}}
+</style>
+<section id="pdd">
+  <div class="sec-head"><div><div class="eyebrow">Inadimplência · energia elétrica, gás e saneamento</div><h2>PDD <b>· mercado de energia e gás</b></h2><p>Quanto as concessionárias estão provisionando para contas que não vão receber (PDD, ou PECLD nos balanços), como isso evoluiu nos últimos trimestres e o que explica cada movimento. No fim, o que serve de lição para a cobrança no GLP a granel com medição individual.</p></div></div>
+
+  <div class="pd-intro">
+    <div class="pd-box"><h4>O que é a PDD</h4><p>A Provisão para Devedores Duvidosos (PDD), chamada nos balanços de PECLD (perdas esperadas com créditos de liquidação duvidosa), é o valor que a empresa reconhece como despesa porque espera não receber. Cada empresa mede de um jeito: sobre a receita de fornecimento, a receita bruta ou a receita líquida. Por isso, compare a tendência de cada uma e não o número de uma contra a outra.</p></div>
+    <div class="pd-alert"><b>0,91% → 1,16%</b><span>da receita de fornecimento da CPFL em um ano: um problema interno de sistema impediu, por um período, o corte de clientes inadimplentes.</span><small>Fonte: <a href="https://brapi.dev/news/cpfl-lucra-r-1-3-bi-no-3-tri-6-4-menos-d652b8af" target="_blank" rel="noopener">brapi, nov/26</a></small></div>
+  </div>
+
+  <h3 class="pd-h3">PDD sobre a receita, último dado divulgado</h3>
+  <p class="pd-sub">Cada barra usa a base da própria empresa (indicada abaixo do nome). Leitura de tendência, não ranking. *Energisa: R$ 85 milhões sobre a receita líquida da distribuição, cálculo do Radar.</p>
+  <div class="pd-kpis" id="pdKpis"></div>
+  <div class="pd-chart" id="pdChart"></div>
+
+  <h3 class="pd-h3">Análise por empresa</h3>
+  <p class="pd-sub">Dados públicos encontrados em 01/12/2026: releases de resultados, relatórios de bancos e imprensa de mercado.</p>
+  <div class="pd-wrap"><table class="pd-tbl"><thead><tr><th>Empresa</th><th>Setor</th><th>Indicador</th><th>Tendência</th><th>O que explica</th></tr></thead><tbody id="pdTbl"></tbody></table></div>
+
+  <h3 class="pd-h3">Lições para o GLP a granel com medição individual</h3>
+  <p class="pd-sub">Leitura do Radar a partir dos casos acima, para discutir com Crédito e Cobrança. Não são decisões da empresa.</p>
+  <div class="pd-lessons" id="pdLessons"></div>
+
+  <p class="pd-note">Pesquisa de 01/12/2026. Compass: dado das demonstrações financeiras do 1T26 (segmento distribuição de gás, sem separar a Comgás). Ultrapar e Equatorial: PDD do 3T26 não encontrada nas fontes consultadas. Bases diferentes: CPFL usa receita de fornecimento; Sabesp, receita bruta sem construção; Cemig, receita líquida. Os dados da Supergasbras não são públicos e não aparecem aqui.</p>
+</section>
+<script>
+(function(){
+const B=[
+ ["Sabesp","saneamento · receita bruta s/ construção · 2T26",2.5,"#2E8B57"],
+ ["CPFL","energia · receita de fornecimento · 3T26",1.16,"#6B6B6B"],
+ ["CPFL (um ano antes)","energia · receita de fornecimento · 3T25",0.91,"#B9B9B9"],
+ ["Energisa (distribuição)","energia · receita líquida* · 3T26",0.99,"#6B6B6B"],
+ ["Neoenergia Coelba","energia · receita bruta · 3T26",0.95,"#6B6B6B"],
+ ["Cemig","energia · receita líquida · 4T25",0.7,"#6B6B6B"],
+ ["Compass (distribuição de gás)","gás natural · reversão líquida · 1T26",0,"#2F6FB0"]
+];
+const max=3;
+document.getElementById("pdChart").innerHTML=B.map(b=>`<div class="pd-row"><div class="lb">${b[0]}<small>${b[1]}</small></div><div class="pd-bar"><i style="width:${b[2]/max*100}%;background:${b[3]}"></i></div><div class="v">${b[2]===0?"≈ 0%":b[2].toFixed(2).replace(".",",")+"%"}</div></div>`).join("");
+const T=[
+ ["CPFL Energia","en","Energia elétrica","PDD de <b>1,16%</b> da receita de fornecimento no 3T26, ante 1,08% no 2T26 e 0,91% no 3T25.","up","Sobe","Uma falha interna após a troca de sistema impediu cortes por um período; a empresa diz que o problema foi resolvido.","https://cenarioenergia.com.br/2026/11/13/cpfl-energia-registra-lucro-de-r-129-bilhao-no-3t26-com-impacto-contabil-da-renovacao-de-concessoes/","Cenário Energia, nov/26"],
+ ["Neoenergia","en","Energia elétrica","PECLD de <b>R$ 143 milhões</b> no 3T26, ante R$ 117 milhões no 3T25 (+22%); R$ 449 milhões em 9M26 (+8%). Arrecadação de 97,52%.","up","Sobe","Pernambuco puxa a alta (R$ 54 milhões, +29%); Cosern, Elektro e Brasília também sobem, e só a Coelba cai (-8%), com PECLD de 0,95% da receita bruta, abaixo do limite regulatório de 1,31%. No trimestre: 703 mil cortes e 3,8 milhões de negativações.","https://cdn-sites-assets.mziq.com/wp-content/uploads/sites/1282/2026/10/Release_Neoenergia-3T26.pdf","Release Neoenergia 3T26"],
+ ["Energisa","en","Energia elétrica","PECLD da distribuição de <b>R$ 85 milhões</b> no 3T26, ante R$ 94 milhões (-9%); no grupo, R$ 99 milhões em 9M26 contra R$ 349 milhões em 9M25 (-72%). Arrecadação de 97,19%.","dn","Cai","A empresa atribui a queda à boa evolução das ações de arrecadação e recuperação de créditos.","https://investidor10.com.br/acoes/link_comunicado/ENGI11/52368/","Release Energisa 3T26"],
+ ["Enel SP","en","Energia elétrica","Provisões para inadimplência e perdas de recebíveis <b>menores</b> no 3T26.","dn","Cai","Revisão dos parâmetros usados para estimar as perdas. O lucro do trimestre subiu 49,1%, em parte por esse efeito.","https://www.cnnbrasil.com.br/infra/enel-sp-tem-lucro-de-r-3493-milhoes-no-3o-trimestre-alta-de-491/","CNN Brasil, out/26"],
+ ["Cemig","en","Energia elétrica","Provisões para inadimplência em <b>0,7%</b> da receita líquida no 4T25, ante 1% no 3T25 e estimativa de 1,0%.","dn","Cai","O Safra leu como melhora na qualidade de recebimento. A Cemig D tem seção própria de combate à inadimplência no release.","https://oespecialista.safra.com.br/analise/cemig-ebitda-4t25-acima-do-esperado/","Safra, 2026"],
+ ["Equatorial","en","Energia elétrica","PDD do 3T26 não encontrada nos resumos e notícias.","eq","Sem dado","Perdas de energia em 18,1% em 12 meses (+0,1 p.p.), indicador vizinho da inadimplência nas suas concessões do Norte e Nordeste.","https://visnoinvest.com.br/news/15981/equatorial-eqtl3-registra-alta-de-10-na-energia-injetada-no-3t26","Visno Invest, out/26"],
+ ["Compass (Comgás, Necta, Sulgás, Compagas)","gn","Gás natural","Distribuição de gás com <b>reversão líquida de R$ 2,9 milhões</b> no 1T26, ante despesa de R$ 10,6 milhões no 1T25. Provisão de R$ 189,6 milhões, cerca de 9,5% das contas a receber brutas (11,2% em dez/25).","dn","Cai","Leitura do Radar: perda baixa, provavelmente pelo peso da indústria na receita. As DFs não separam a Comgás; o 3T26 ainda não estava disponível nas fontes consultadas.","https://api.mziq.com/mzfilemanager/v2/d/17eafccb-2e4b-40d4-8da2-1ba38e6d4676/8cc97411-52c4-9c26-c886-7467579ca968?origin=2","DFs Compass 1T26"],
+ ["Ultrapar (Ultragaz, Ipiranga)","glp","GLP e combustíveis","Provisões para crédito entre as despesas que subiram <b>26%</b> no ano no 2T26, junto com frete e pessoal.","up","Sobe","Valor não separado por negócio; as notícias do 3T26 também não trazem o número. A alta foi compensada por maior rentabilidade.","https://investalk.bb.com.br/noticias/mercado/ultrapar-UGPA3-resultado-2T26","BB Investimentos, 2T26"],
+ ["Sabesp","ag","Saneamento","Inadimplência em <b>2,5%</b> da receita bruta (sem construção) no 2T26, acima do esperado; no 3T25 eram 1,4% da receita líquida.","up","Sobe","Efeitos não recorrentes ligados ao sistema de faturamento. No 3T25 houve reversão de R$ 430 milhões por precatórios da Prefeitura de SP.","https://oespecialista.safra.com.br/sabesp-2t26-custos-inadimplencia/","Safra, 2T26"],
+ ["Aegea","ag","Saneamento","PECLD passou a cobrir <b>105%</b> dos créditos vencidos; eram R$ 978 milhões vencidos no fim de 2025, sem renegociações.","eq","Mais conservadora","Mudou a metodologia de perdas esperadas e cancelou renegociações com mais de 30 dias de atraso.","https://neofeed.com.br/negocios/menos-receita-mais-provisao-o-balanco-que-expoe-a-nova-realidade-da-aegea/en/","NeoFeed, 2026"]
+];
+document.getElementById("pdTbl").innerHTML=T.map(t=>`<tr><td><b>${t[0]}</b></td><td><span class="pd-seg s-${t[1]}">${t[2]}</span></td><td>${t[3]}</td><td class="${t[4]}">${t[5]==="Sobe"?"▲ ":t[5]==="Cai"?"▼ ":"● "}${t[5]}</td><td>${t[6]}<br><a href="${t[7]}" target="_blank" rel="noopener">${t[8]} ↗</a></td></tr>`).join("");
+document.getElementById("pdKpis").innerHTML=[["97,52%","taxa de arrecadação da Neoenergia no 3T26"],["97,19%","taxa de arrecadação da Energisa no 3T26"],["-72%","PECLD da Energisa em 9M26 contra 9M25"],["+29%","PECLD da Neoenergia Pernambuco no 3T26"]].map(k=>`<div class="pd-k"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("");
+const L=[
+ ["Troca de sistema é o maior risco","CPFL e Sabesp viram a inadimplência subir junto com problemas de sistema de faturamento. Em migração de sistema, manter a régua de corte e cobrança rodando em paralelo.","Ref.: CPFL 3T26, Sabesp 2T26"],
+ ["Corte e religação precisam funcionar","Quando o corte parou na CPFL, a PDD subiu de 0,91% para 1,16% em um ano. No granel, o regulador com bloqueio por unidade é a ferramenta equivalente.","Ref.: CPFL 3T26"],
+ ["Rever o modelo de perda esperada","Enel SP reduziu provisões revendo parâmetros; Aegea fez o caminho inverso e ficou mais conservadora. Vale revisar a régua por idade do atraso no SGI.","Ref.: Enel SP, Aegea"],
+ ["Escala na régua de cobrança","A Neoenergia fez 703 mil cortes, 3,8 milhões de negativações e 14,8 milhões de contatos de cobrança em um trimestre; a Energisa cortou a PECLD em 72% no ano com arrecadação e recuperação de crédito.","Ref.: Neoenergia, Energisa 3T26"],
+ ["Gás natural com perda perto de zero","Na distribuição de gás da Compass a PECLD virou reversão no 1T26. Vale entender com o Crédito o que separa esse perfil do granel residencial.","Ref.: Compass 1T26"],
+ ["Renegociação com prazo curto","A Aegea cancelou renegociações com mais de 30 dias de atraso. Acordo que não é pago vira só adiamento da perda.","Ref.: Aegea"],
+ ["Medir e divulgar a inadimplência","Cemig e Sabesp acompanham o índice trimestre a trimestre como sinal de qualidade de recebimento. Um indicador mensal por praça ajudaria a comparar.","Ref.: Cemig, Sabesp"],
+ ["Prevenir antes de cobrar","Alerta de consumo alto e aviso antes da fatura (aba Utilities) reduzem a conta que assusta e, com ela, o atraso.","Ref.: Sabesp, JD Power"]
+];
+document.getElementById("pdLessons").innerHTML=L.map(x=>`<div class="pd-l"><h4>${x[0]}</h4><p>${x[1]}</p><div class="ref">${x[2]}</div></div>`).join("");
+const ref=document.querySelector('nav.rail a[href="#utilities"]')||document.querySelector('nav.rail a[href="#congeneres"]');
+if(ref&&!document.querySelector('nav.rail a[href="#pdd"]')){const a=document.createElement("a");a.href="#pdd";a.setAttribute("data-nav","");a.title="PDD · mercado de energia e gás";a.innerHTML='<span class="pill"><span class="ms">request_quote</span></span>PDD';ref.after(a)}
+})();
+</script>
+<!--PDD:FIM-->
+
 
 
 
