@@ -1393,6 +1393,153 @@ if(ref&&!document.querySelector('nav.rail a[href="#congeneres"]')){const a=docum
 })();
 </script>
 <!--CONGENERES:FIM-->
+<!--UTILITIES:INICIO-->
+<style>
+#utilities .ut-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:22px}
+#utilities .ut-kpi{background:var(--painel);border:1px solid var(--linha);border-radius:var(--raio-card,16px);padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+#utilities .ut-kpi b{font-size:30px;line-height:1;color:var(--laranja);letter-spacing:-.5px}
+#utilities .ut-kpi span{font-size:12.8px;color:var(--texto-2);line-height:1.4}
+#utilities .ut-kpi small{font-size:11px;color:var(--texto-3)}
+#utilities .ut-kpi small a{color:var(--texto-3)}
+#utilities .ut-h3{font-size:17px;margin:26px 0 4px}
+#utilities .ut-sub{font-size:13px;color:var(--texto-2);margin:0 0 14px}
+#utilities .ut-drivers{display:flex;flex-direction:column;gap:10px}
+#utilities .ut-dr{display:grid;grid-template-columns:42px minmax(0,1fr) 150px;gap:14px;align-items:center;background:var(--painel);border:1px solid var(--linha);border-radius:14px;padding:14px 16px}
+#utilities .ut-n{width:34px;height:34px;border-radius:50%;background:var(--laranja);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
+#utilities .ut-dr h4{margin:0 0 3px;font-size:15px}
+#utilities .ut-dr p{margin:0;font-size:12.8px;color:var(--texto-2);line-height:1.45}
+#utilities .ut-dr .src{font-size:11px;color:var(--texto-3);margin-top:4px}
+#utilities .ut-dr .src a,#utilities .ut-card .src a{color:var(--texto-3)}
+#utilities .ut-imp{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;text-align:right}
+#utilities .ut-imp i{display:block;height:7px;border-radius:999px;background:var(--linha);margin-top:6px;overflow:hidden}
+#utilities .ut-imp i em{display:block;height:100%;background:var(--laranja);border-radius:999px}
+#utilities .ut-filt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+#utilities .ut-filt button{all:unset;cursor:pointer;font-size:12.5px;font-weight:700;padding:7px 14px;border-radius:999px;border:1px solid var(--linha);background:var(--painel);color:var(--texto-2)}
+#utilities .ut-filt button.on{background:var(--laranja);border-color:var(--laranja);color:#fff}
+#utilities .ut-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+#utilities .ut-card{background:var(--painel);border:1px solid var(--linha);border-radius:var(--raio-card,16px);padding:16px;display:flex;flex-direction:column;gap:8px}
+#utilities .ut-card .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#utilities .ut-card .who{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--texto-3)}
+#utilities .ut-card .seg{font-size:10.5px;font-weight:700;border-radius:999px;padding:2px 8px;border:1px solid var(--linha);color:var(--texto-2);white-space:nowrap}
+#utilities .ut-card h4{margin:0;font-size:15.5px;line-height:1.25}
+#utilities .ut-card p{margin:0;font-size:12.8px;color:var(--texto-2);line-height:1.45}
+#utilities .ut-card .num{font-size:12.5px;font-weight:700;color:var(--texto-1,inherit);background:var(--bg,#fff);border:1px dashed var(--linha);border-radius:10px;padding:7px 10px}
+#utilities .ut-card .src{font-size:11px;color:var(--texto-3);margin-top:auto}
+#utilities .ut-ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+#utilities .ut-idea{border:1px solid var(--laranja);border-radius:var(--raio-card,16px);padding:16px;background:var(--painel);display:flex;flex-direction:column;gap:7px}
+#utilities .ut-idea h4{margin:0;font-size:15px}
+#utilities .ut-idea p{margin:0;font-size:12.8px;color:var(--texto-2);line-height:1.45}
+#utilities .ut-idea .ref{font-size:11.5px;color:var(--texto-3)}
+#utilities .ut-note{font-size:11.5px;color:var(--texto-3);margin-top:18px;line-height:1.5}
+@media(max-width:700px){#utilities .ut-dr{grid-template-columns:34px minmax(0,1fr)}#utilities .ut-imp{grid-column:2;text-align:left}#utilities .ut-kpi b{font-size:26px}}
+#utilities .ut-news{display:flex;flex-direction:column;gap:10px}
+#utilities .ut-nw{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;background:var(--painel);border:1px solid var(--linha);border-radius:14px;padding:14px 16px}
+#utilities .ut-nw .d{font-size:11.5px;color:var(--texto-3);font-weight:700}
+#utilities .ut-nw .t{display:inline-block;margin-top:6px;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:2px 8px;color:#fff}
+#utilities .t-glp{background:var(--laranja)}#utilities .t-gn{background:#2F6FB0}#utilities .t-en{background:#6B6B6B}
+#utilities .ut-nw h4{margin:0 0 4px;font-size:15px;line-height:1.3}
+#utilities .ut-nw p{margin:0;font-size:12.8px;color:var(--texto-2);line-height:1.45}
+#utilities .ut-nw .why{margin-top:6px;font-size:12.5px;border-left:3px solid var(--laranja);padding-left:9px;color:var(--texto-1,inherit)}
+#utilities .ut-nw .src{font-size:11px;color:var(--texto-3);margin-top:6px}
+#utilities .ut-nw .src a{color:var(--texto-3)}
+@media(max-width:700px){#utilities .ut-nw{grid-template-columns:1fr;gap:6px}}
+</style>
+<section id="utilities">
+  <div class="sec-head"><div><div class="eyebrow">Utilities · energia, gás e água</div><h2>Utilities <b>· inovação e NPS</b></h2><p>O que as concessionárias de energia, gás e água no Brasil e no mundo estão fazendo de mais inovador e o que, segundo pesquisas com clientes, mais gera valor para o NPS. No fim, como trazer isso para o GLP a granel. Cada item traz a fonte.</p></div></div>
+
+  <div class="ut-kpis">
+    <div class="ut-kpi"><b>+52 pts</b><span>na satisfação de quem avisa o cliente sobre a interrupção antes de ele ligar (escala de 1.000)</span><small><a href="https://jdpower.com/business/resources/utilities-outlook-2026" target="_blank" rel="noopener">JD Power, Utilities Outlook 2026</a></small></div>
+    <div class="ut-kpi"><b>654 × 591</b><span>nota do app contra o site no celular: o app vence por 63 pontos, e 28% das grandes utilities dos EUA ainda não têm app</span><small><a href="https://www.jdpower.com/sites/default/files/file/2026-02-18/2026009%20U.S.%20Utility%20Digital%20Experience%20Study_0.pdf" target="_blank" rel="noopener">JD Power, Digital Experience 2026</a></small></div>
+    <div class="ut-kpi"><b>76% × 72%</b><span>satisfação das respostas do assistente de IA da Octopus Energy contra respostas humanas comparáveis</span><small><a href="https://octopus.energy/press/more-news-press-releases/octopus-energy-s-ai-trial-wins-customer-approval/" target="_blank" rel="noopener">Octopus Energy, jul/26</a></small></div>
+    <div class="ut-kpi"><b>NPS 79</b><span>do WhatsApp da Cris, da Comgás (jun/26), com 94% do atendimento já em canais digitais</span><small><a href="https://consumidormoderno.com.br/atendimento-digital-medidores-inteligentes-cx-comgas/" target="_blank" rel="noopener">Consumidor Moderno, jul/26</a></small></div>
+  </div>
+
+  <h3 class="ut-h3">O que mais gera valor para o NPS</h3>
+  <p class="ut-sub">Ordem de impacto lida a partir de JD Power, Bain (NPS Prism) e dos casos abaixo. É uma leitura do Radar para discussão, não um ranking oficial.</p>
+  <div class="ut-drivers" id="utDrivers"></div>
+
+  <h3 class="ut-h3">O que tem de mais inovador no mercado</h3>
+  <p class="ut-sub">Casos de 2026 com número público. Filtre por tipo de serviço.</p>
+  <div class="ut-filt" id="utFilt"></div>
+  <div class="ut-grid" id="utGrid"></div>
+
+  <h3 class="ut-h3">Notícias de alto valor para GLP e gás natural</h3>
+  <p class="ut-sub">O que as utilities de energia estão fazendo e que pode chegar ao nosso mercado. Filtre por segmento.</p>
+  <div class="ut-filt" id="utNF"></div>
+  <div class="ut-news" id="utNews"></div>
+
+  <h3 class="ut-h3">Como trazer para o GLP a granel</h3>
+  <p class="ut-sub">Ideias da análise para a Supergasbras, a partir dos casos acima. São sugestões para avaliar com as áreas.</p>
+  <div class="ut-ideas" id="utIdeas"></div>
+
+  <p class="ut-note">Pesquisa de 01/12/2026. As pesquisas da JD Power medem satisfação (escala de 1.000) nos EUA; a Bain usa NPS Prism, também nos EUA. Os casos brasileiros vêm de comunicados das empresas e da imprensa especializada. Os números de cada empresa são os que ela mesma divulgou.</p>
+</section>
+<script>
+(function(){
+const D=[
+ ["Avisar antes de o cliente perceber","Quem comunica a falha ou interrupção de forma proativa, com previsão de volta, tem satisfação 52 pontos maior; quem explica os investimentos na rede ganha 82 pontos.",95,"JD Power, Utilities Outlook 2026","https://jdpower.com/business/resources/utilities-outlook-2026"],
+ ["Resolver no primeiro contato","Quem tem uma boa interação com a central precisa ligar menos vezes e tende a virar promotor; menos ligações também reduzem o custo de atendimento.",90,"Bain, NPS Prism","https://www.bain.com/insights/utilities-can-power-growth-through-a-better-customer-experience"],
+ ["Um app bom, não só um site","O app tem nota 63 pontos acima do site no celular. Os pontos mais difíceis em todos os canais: ver interrupções, mudar de plano e achar informação de preço.",80,"JD Power, Digital Experience 2026","https://www.jdpower.com/sites/default/files/file/2026-02-18/2026009%20U.S.%20Utility%20Digital%20Experience%20Study_0.pdf"],
+ ["Explicar o aumento antes da fatura","Utilities com NPS alto levam menos culpa pelo reajuste: menos de 50% dos clientes as responsabilizam, contra cerca de 60% nas de NPS baixo.",80,"Bain, NPS Prism","https://www.bain.com/insights/utilities-can-power-growth-through-a-better-customer-experience"],
+ ["Alertar consumo fora do padrão","Aviso automático quando o consumo foge da média evita a fatura que assusta. A Sabesp manda WhatsApp quando o consumo passa 30% da média do imóvel.",75,"ABCdoABC (Sabesp)","https://www.abcdoabc.com.br/sabesp-alerta-consumo-agua-clientes/"],
+ ["Ajudar a economizar de verdade","Promotores e detratores querem reduzir o consumo na mesma proporção; a diferença é que os promotores acham que as dicas e serviços da empresa funcionam.",65,"Bain, NPS Prism","https://www.bain.com/insights/utilities-can-power-growth-through-a-better-customer-experience"],
+ ["Flexibilidade para pagar","22% dos clientes nos EUA não conseguem pagar a conta inteira ou têm saldo devedor; a JD Power recomenda ampliar os programas de ajuda e as opções de pagamento.",60,"JD Power, Utilities Outlook 2026","https://jdpower.com/business/resources/utilities-outlook-2026"]
+];
+const C=[
+ ["ia","Octopus Energy (Reino Unido)","Energia","Arlo: IA que responde e-mails sem tirar o humano","Assistente construído na plataforma Kraken responde dúvidas simples; o cliente sempre pode falar com uma pessoa. A Kraken diz que 60% dos e-mails já saem com rascunho da IA e que o custo de atender caiu 40%.","Satisfação 76% (IA) × 72% (humano)","Octopus Energy, jul/26","https://octopus.energy/press/more-news-press-releases/octopus-energy-s-ai-trial-wins-customer-approval/"],
+ ["ia","Comgás","Gás natural","IA no atendimento e no back office","94% do atendimento é digital; a ferramenta interna LIA trata 54% dos documentos sem intervenção humana, com a decisão final sempre humana. O atendimento de emergência chega em 34 minutos, em média (2025).","WhatsApp da Cris: NPS 79 (jun/26)","Consumidor Moderno, jul/26","https://consumidormoderno.com.br/atendimento-digital-medidores-inteligentes-cx-comgas/"],
+ ["ia","Energisa","Energia","IA conversacional para chamados de falta de energia","Com a Blip, a IA faz a triagem dos chamados de falta de energia em picos e temporais, o momento em que a central mais trava.","93,8% de acerto na triagem","Cenário Energia, jun/26","https://cenarioenergia.com.br/2026/06/23/energisa-adota-ia-conversacional-da-blip-e-atinge-938-de-assertividade-em-chamados-de-falta-de-energia/"],
+ ["med","Comgás","Gás natural","Medidor inteligente e rede monitorada","Mais de 388 mil clientes com leitura remota e monitoramento inteligente em mais de 24 mil km de rede, 80% dela georreferenciada.","388 mil medidores remotos","Consumidor Moderno, jul/26","https://consumidormoderno.com.br/atendimento-digital-medidores-inteligentes-cx-comgas/"],
+ ["med","Enel SP","Energia","2 milhões de medidores inteligentes no app","O medidor inteligente conversa com o app: o cliente acompanha o histórico de consumo e gerencia o gasto sozinho.","2 milhões instalados","ABCdoABC","https://abcdoabc.com.br/enel-sp-instala-2-milhoes-medidores-inteligentes/"],
+ ["pro","Sabesp","Água","Alerta de consumo alto no WhatsApp","Algoritmo aprende o padrão de cada imóvel e avisa o titular quando o consumo sobe mais de 30% da média, antes da fatura chegar.","Gatilho: +30% sobre a média","ABCdoABC","https://www.abcdoabc.com.br/sabesp-alerta-consumo-agua-clientes/"],
+ ["pro","Enel Brasil","Energia","Aviso proativo de falta de energia","No plano de contingência, a Enel envia WhatsApp e/ou e-mail aos clientes desligados dizendo que já sabe da falta de energia na região, além de app, SMS e a assistente Elena.","Mensagem antes da ligação do cliente","Enel, Plano de Comunicação 2026","https://www.enel.com.br/content/dam/enel-br/megamenu/diretrizes-para-gerenciamento-de-emergência-e-crise-no-sistema-elétrico/2025/2026%20Plano%20Comunicação%20Contingências%20Enel.pdf"],
+ ["seg","Distribuidoras de gás (EUA)","Gás natural","Detecção avançada de vazamento","Veículos com sensores de metano mapeiam a rede e priorizam reparos. Na AGD, a taxa de vazamentos encontrados subiu de 47% para 75%.","47% → 75% de vazamentos achados","Project Canary, mai/26","https://www.projectcanary.com/learn/blog/"],
+ ["seg","Medição inteligente de gás","Gás natural","IA que acha anomalia no consumo da casa","Com dados de intervalo de cada medidor, a IA começa a apontar aparelho esquecido ligado, aparelho com defeito e pequenos vazamentos dentro do imóvel.","Uso inicial, ainda em expansão","POWER Magazine, 2026","https://www.powermag.com/the-power-interview-data-collection-optimizing-gas-delivery-safety/"],
+ ["dig","Piedmont Natural Gas (EUA)","Gás natural","Experiência digital entre as melhores do setor","Única distribuidora de gás no pódio do estudo digital da JD Power, ao lado de duas de energia. O estudo avalia conteúdo, navegação, velocidade e visual de app e site.","3ª colocada: 651 pontos","JD Power, Digital Experience 2026","https://www.jdpower.com/sites/default/files/file/2026-02-18/2026009%20U.S.%20Utility%20Digital%20Experience%20Study_0.pdf"],
+ ["dig","Neoenergia","Energia","WhatsApp com mais serviços para o cliente","A distribuidora ampliou os serviços pelo WhatsApp e sediou o seminário Abradee 2026 de avaliação pelo cliente, com foco em canais digitais, IA e reputação.","Seminário Abradee, set/26","Iberdrola, set/26","https://www.iberdrola.com/sala-comunicacao/noticia/detalhe/iberdrola-promove-inovacao-digitalizacao-melhorar-experiencia-cliente-brasil"]
+];
+const F=[["all","Todos"],["ia","IA no atendimento"],["med","Medição inteligente"],["pro","Aviso proativo"],["seg","Segurança e vazamento"],["dig","Experiência digital"]];
+const I=[
+ ["Aviso de abastecimento antes do síndico perguntar","Mensagem automática com nível do tanque e data da próxima entrega, e aviso imediato se houver atraso. É o “+52 pontos” da JD Power aplicado ao granel.","Ref.: Enel, JD Power"],
+ ["Alerta de consumo fora da média no Minha Conta","A telemetria já existe; falta avisar o morador quando o consumo passar, por exemplo, 30% da média, antes da fatura.","Ref.: Sabesp"],
+ ["WhatsApp com IA que resolve, com NPS medido","Segunda via, leitura, religação e chamado técnico, com passagem para um atendente sem repetir dados e NPS no fim de cada conversa.","Ref.: Comgás (NPS 79), Octopus"],
+ ["Explicar o reajuste antes da fatura","Simulação por apartamento do ICMS de fev/27 enviada em dezembro ao síndico e aos moradores.","Ref.: Bain (menos culpa com NPS alto)"],
+ ["Tempo de emergência como promessa pública","Medir e divulgar o tempo médio de chegada em chamados de vazamento, como a Comgás faz (34 min).","Ref.: Comgás"],
+ ["IA para achar anomalia de consumo","Usar os dados dos medidores remotos para apontar possível vazamento ou consumo anormal por apartamento e agir antes da reclamação.","Ref.: medição inteligente de gás (EUA)"]
+];
+const host=document.getElementById("utDrivers");
+host.innerHTML=D.map((d,i)=>`<div class="ut-dr"><div class="ut-n">${i+1}</div><div><h4>${d[0]}</h4><p>${d[1]}</p><div class="src">Fonte: <a href="${d[4]}" target="_blank" rel="noopener">${d[3]}</a></div></div><div class="ut-imp">Impacto ${d[2]>=85?"muito alto":d[2]>=70?"alto":"médio"}<i><em style="width:${d[2]}%"></em></i></div></div>`).join("");
+const grid=document.getElementById("utGrid"),filt=document.getElementById("utFilt");let cur="all";
+function draw(){grid.innerHTML=C.filter(c=>cur==="all"||c[0]===cur).map(c=>`<div class="ut-card"><div class="top"><span class="who">${c[1]}</span><span class="seg">${c[2]}</span></div><h4>${c[3]}</h4><p>${c[4]}</p><div class="num">${c[5]}</div><div class="src">Fonte: <a href="${c[7]}" target="_blank" rel="noopener">${c[6]} ↗</a></div></div>`).join("");
+ filt.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.f===cur))}
+filt.innerHTML=F.map(f=>`<button type="button" data-f="${f[0]}">${f[1]}</button>`).join("");
+filt.addEventListener("click",e=>{const b=e.target.closest("button");if(b){cur=b.dataset.f;draw()}});draw();
+document.getElementById("utIdeas").innerHTML=I.map(x=>`<div class="ut-idea"><h4>${x[0]}</h4><p>${x[1]}</p><div class="ref">${x[2]}</div></div>`).join("");
+const N=[
+ ["2026","glp","GLP","Botijão inteligente avisa quando o gás chega a 10%","Na África, sensores e telemetria no botijão mandam mensagem ao consumidor quando o gás está em 10% e dão tempo para pedir a troca; a mesma tecnologia já detecta vazamento em testes.","É a versão botijão da telemetria que já usamos no granel: tira o susto do gás que acaba e antecipa o pedido.","Kenya News Agency, jul/26","https://www.kenyanews.go.ke/?p=175676"],
+ ["2026","glp","GLP","Medidor no botijão permite gás pré-pago","A M-Gas põe um medidor inteligente em cada botijão: o cliente paga o quanto usa, o gás pausa quando o crédito acaba e o pedido de novo botijão sai sozinho quando o nível baixa.","Pagamento flexível e reposição automática, dois fatores de NPS, num modelo que o granel com medição individual também pode oferecer.","Clean Cooking Alliance","https://cleancooking.org/news/building-a-more-customer-centric-m-gas/"],
+ ["jul/26","glp","GLP","Botijão por aplicativo de entrega rápida","A HPCL passou a vender botijão sob demanda pelo Instamart em Bengaluru, com entrega feita pela rede de revendas autorizadas e equipe treinada.","Mostra o botijão no app de conveniência sem tirar a revenda do jogo, linha parecida com testes no Brasil via apps de entrega.","Business Standard, jul/26","https://www.business-standard.com/industry/news/instamart-hpcl-on-demand-lpg-cylinder-delivery-bengaluru-126071500700_1.html"],
+ ["2026","glp","GLP","“Caixa eletrônico” de botijão 24 horas","Na Índia, a máquina troca o botijão em 2 a 3 minutos, guarda cerca de 10 cilindros leves e avisa a revenda quando o estoque baixa.","Autoatendimento fora do horário comercial, tema que no Brasil a Consigaz já testou com revenda 24 h.","Angel One","https://www.angelone.in/news/economy/india-gets-first-24x7-lpg-atm-in-gurugram-faster-refills-lighter-cylinders-digital-access"],
+ ["2026","glp","GLP","Do combustível à gestão por dados","Estudo de inovação do setor aponta que, com telemetria nos ativos e GLP renovável em escala, as distribuidoras passam da entrega de commodity para gestão de infraestrutura baseada em dados.","Reforça o caminho de telemetria, BioGL e serviços que a Supergasbras já trilha.","StartUs Insights","https://www.startus-insights.com/innovators-guide/lpg-innovation/"],
+ ["2026","gn","Gás natural","Italgas investe US$ 14,8 bi em rede com IA","A maior distribuidora de gás da Europa planeja quase US$ 15 bilhões até 2032 em redes inteligentes com IA, gases renováveis e medidores inteligentes.","Referência mundial de distribuidora de gás digitalizada; a tendência deve chegar às concessionárias brasileiras.","OilPrice","https://oilprice.com/Latest-Energy-News/World-News/Europes-Top-Gas-Distributor-to-Invest-148-Billion-in-AI-Backed-Networks.amp.html"],
+ ["out/26","gn","Gás natural","PBGás troca GLP por gás natural na indústria","A distribuidora diz que substituir o GLP pelo gás canalizado gera economia acima de R$ 1 milhão por ano para a indústria e comprou uma unidade móvel de GNC para emergências.","Ameaça direta ao GLP a granel industrial na Paraíba: vale mapear clientes perto da rede.","Movimento Econômico, out/26","https://movimentoeconomico.com.br/petroleo-e-gas/2026/10/20/pbgas-amplia-rede-para-430-km-supera-40-mil-clientes-e-mira-setor-termeletrico/"],
+ ["nov/26","gn","Gás natural","Compagas é indicada ao Prêmio Reclame AQUI","Primeira indicação, única concessionária regional na categoria Distribuidora de Gás, depois de evoluir a reputação com ações para antecipar dúvidas e manter o cliente informado.","Prova de que comunicação proativa mexe na reputação de uma distribuidora de gás.","Gazeta do Povo, nov/26","https://www.gazetadopovo.com.br/vozes/parana-sa/premio-reclame-aqui-2026-compagas/"],
+ ["2026","en","Energia","Satisfação acima de 80% na Bélgica","A distribuidora belga Fluvius informou que a satisfação dos clientes passou de 80% e que vai acelerar melhorias focadas no cliente em 2026.","Benchmark de distribuidora de rede que mede e publica a satisfação.","Fluvius, 2026","https://pers.fluvius.be/fluvius-sees-customer-satisfaction-rise-above-80-and-is-accelerating-customer-focused-improvements-in-2026"],
+ ["fev/26","en","Energia","Reino Unido cria padrão de serviço para medidor inteligente","Desde fevereiro valem padrões garantidos de prazo e qualidade de instalação e de solução de problemas; quem vende energia terá 90 dias para resolver medidor que não comunica.","Quando o medidor falha, o regulador cobra prazo. É o problema da leitura em zero que aparece nos condomínios brasileiros.","Smart DCC, 2026","https://www.smartdcc.co.uk/news-events/how-we-re-working-to-support-customers-to-address-non-communicating-smart-meters/"],
+ ["mar/26","en","Energia","E.ON passa de 1 milhão de medidores inteligentes na Alemanha","A empresa foca a instalação onde o medidor gera mais valor, como bombas de calor, carregadores e baterias, num país em que a implantação está atrasada.","Medidor inteligente vende melhor quando vem junto de um uso claro para o cliente.","Enlit, mar/26","https://www.enlit.world/library/eon-first-energy-company-to-reach-one-million-smart-meters-in-germany"],
+ ["mar/26","en","Energia","Autoatendimento sozinho não sobe o NPS","A Accenture afirma que os canais digitais já atendem mais da metade dos contatos, mas NPS, esforço do cliente e satisfação ficaram estáveis nos últimos três anos; a aposta agora é IA que resolve o caso do cliente.","Não basta ter app: o canal precisa resolver. Vale para o Minha Conta e para o WhatsApp.","Accenture, mar/26","https://www.accenture.com/au-en/blogs/utilities/agentic-ai-utilities-customer-experience"]
+];
+const NF=[["all","Todos"],["glp","GLP"],["gn","Gás natural"],["en","Energia"]];let nf="all";
+const nh=document.getElementById("utNews"),nfe=document.getElementById("utNF");
+nfe.innerHTML=NF.map(f=>`<button type="button" data-f="${f[0]}">${f[1]}</button>`).join("");
+function dn(){nh.innerHTML=N.filter(n=>nf==="all"||n[1]===nf).map(n=>`<div class="ut-nw"><div><div class="d">${n[0]}</div><span class="t t-${n[1]}">${n[2]}</span></div><div><h4>${n[3]}</h4><p>${n[4]}</p><div class="why"><b>Por que importa:</b> ${n[5]}</div><div class="src">Fonte: <a href="${n[7]}" target="_blank" rel="noopener">${n[6]} ↗</a></div></div></div>`).join("");nfe.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.f===nf))}
+nfe.addEventListener("click",e=>{const b=e.target.closest("button");if(b){nf=b.dataset.f;dn()}});dn();
+const ref=document.querySelector('nav.rail a[href="#congeneres"]')||document.querySelector('nav.rail a[href="#redes"]');
+if(ref&&!document.querySelector('nav.rail a[href="#utilities"]')){const a=document.createElement("a");a.href="#utilities";a.setAttribute("data-nav","");a.title="Utilities · inovação e NPS";a.innerHTML='<span class="pill"><span class="ms">bolt</span></span>Utilities';ref.after(a)}
+})();
+</script>
+<!--UTILITIES:FIM-->
+
 
 
 <!-- AGRONEGÓCIO -->
