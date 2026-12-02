@@ -539,7 +539,7 @@ table.dg .n0{color:var(--texto-3)}
   <div class="hl"></div>
   <p>GLP e gás natural lado a lado: quem cresce, quem investe e o que muda no mercado, com dados públicos.</p>
   <svg class="barra" viewBox="0 0 1200 86" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 380 40, 620 6, 1200 2 L1200 86 L0 86 Z" fill="#D33100"/></svg>
-  <div class="barra-txt"><span id="stamp">Atualizado em 02 dez 2026, 09h37 · ANP com preço mensal do P13 até out/2026 e semanas até 22 a 28/11/2026 (média nacional de R$ 115,58, lida na imprensa; a pesquisa de 15 a 21/11 segue sem leitura do P13 nas fontes consultadas) e vendas até ago/2026</span><span>Fontes: ANP · Abegás · Sindigás · RI das empresas · imprensa setorial</span></div>
+  <div class="barra-txt"><span id="stamp">Atualizado em 02 dez 2026, 13h37 · ANP com preço mensal do P13 até out/2026 e semanas até 22 a 28/11/2026 (média nacional de R$ 115,58, lida na imprensa; a pesquisa de 15 a 21/11 segue sem leitura do P13 nas fontes consultadas) e vendas até ago/2026</span><span>Fontes: ANP · Abegás · Sindigás · RI das empresas · imprensa setorial</span></div>
 </div>
 
 <!--BOLETIM:INICIO-->
@@ -670,7 +670,7 @@ table.dg .n0{color:var(--texto-3)}
 const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const L=a=>a&&a.length?`<span class="bo-src">${a.map(([l,u])=>u.startsWith("#")?`<a href="${e(u)}">${e(l)}</a>`:`<a href="${e(u)}" target="_blank" rel="noopener">${e(l)} ↗</a>`).join(" · ")}</span>`:"";
 const B={
- ed:"Edição de 02/12/2026",
+ ed:"Edição de 02/12/2026 · semana de 26/11 a 02/12",
  data:"02/12/2026",
  lead:"O GLP ficou mais caro na Bahia: <b>a Refinaria de Mataripe subiu 16,29% em 1º/12</b> e o botijão pode subir até R$ 12, com revendas de Feira de Santana ameaçando suspender o Gás do Povo. No Sul, a Sulgás começou o Gasoduto dos Vales, e a média nacional do P13 ficou em R$ 115,58.",
  tres:[
@@ -691,7 +691,8 @@ const B={
   {k:"risk",t:"Bahia: GLP 36,6% mais caro desde outubro",x:"A Acelen subiu o GLP vendido às distribuidoras em 17,5% em novembro e 16,29% em dezembro. O Sinrevgas estima R$ 10 a R$ 12 a mais no P13, e uma revenda de Feira de Santana diz que vai suspender o Gás do Povo por pagar mais do que recebe.",so:"Comunicar já os síndicos de GLP a granel na Bahia, com a simulação por apartamento, e acompanhar o caixa das revendas parceiras.",s:[["Notícias","#noticias"],["Acorda Cidade","https://www.acordacidade.com.br/feira-de-santana/gas-de-cozinha-sobe-r-10-na-bahia-e-revendas-alertam-para-risco-de-suspensao-do-gas-do-povo-em-feira-de-santana/"]],p:["com","cond","dir"]},
   {k:"risk",t:"Gás natural chegando a cidades médias",x:"A Sulgás começou o Gasoduto dos Vales (Santa Cruz do Sul e Lajeado); Gasmig tem 20 mil unidades contratadas em obras; Naturgy, Sergas e Cigás expandem rede.",so:"Mapear condomínios de GLP a granel nas cidades com obra de rede e renovar contrato e serviço antes da chegada do duto.",s:[["Notícias","#noticias"],["Condomínios","#condominios"]],p:["com","cond","dir"]},
   {k:"watch",t:"Petrobras pode voltar a distribuir GLP",x:"O retorno foi aprovado em 2025, sem modelo definido. Um concorrente com acesso direto ao produto mudaria a conta do mercado.",so:"Acompanhar fatos relevantes da Petrobras e o desenho de canal (revenda, granel ou só leilão).",s:[["Tendências","#tendencias"]],p:["dir"]},
-  {k:"watch",t:"Resposta lenta no Reclame Aqui",x:"A Supergasbras leva 8 dias e 13 horas para responder; a Consigaz, 3 dias e 11 horas. A queixa mais citada da Supergasbras é demora na execução (13,9%).",so:"Meta de resposta em até 4 dias e prazo de execução visível no chamado.",s:[["Reputação","#reputacao"]],p:["ops","mkt","dir"]}
+  {k:"watch",t:"Resposta lenta no Reclame Aqui",x:"A Supergasbras leva 8 dias e 13 horas para responder; a Consigaz, 3 dias e 11 horas. A queixa mais citada da Supergasbras é demora na execução (13,9%).",so:"Meta de resposta em até 4 dias e prazo de execução visível no chamado.",s:[["Reputação","#reputacao"]],p:["ops","mkt","dir"]},
+  {k:"watch",t:"Meta de biometano de 2027 em disputa",x:"Oito entidades da indústria pediram ao CNPE em 1º/12 manter a meta em 0,5% (a proposta é 1%), porque nenhum CGOB foi emitido; a ABiogás defendeu 1,5% em 2/12. Meta mais alta pressiona o custo do gás natural e valoriza o gás renovável.",so:"Acompanhar a decisão do CNPE e usar o debate para apresentar o BioGL a indústrias com meta de emissão.",s:[["Notícias","#noticias"],["Agência iNFRA","https://agenciainfra.com/blog/abiogas-sugere-meta-de-biometano-em-15-para-2027/"]],p:["dir","com"]}
  ],
  op:[
   {k:"opp",t:"BioGL e frota com biometano",x:"A Supergasbras é a única com BioGL certificado ISCC PLUS e já roda 9 caminhões com biometano (meta de 33 em 2026), num ano em que o biometano cresce 75%.",so:"Levar o BioGL a indústrias com meta de emissão e a condomínios com selo verde; usar a frota como prova.",s:[["Tendências","#tendencias"],["Inovação","#congeneres"]],p:["com","mkt","dir"]},
@@ -727,7 +728,7 @@ const B={
   {t:"Ocupar o vídeo curto do condomínio",x:"Nenhuma marca fala com o síndico em vídeo. Série “conta explicada” e “síndico sem susto” no TikTok e no YouTube.",w:"Marketing",p2:["mkt","cond"]}
  ],
  // grau de confiança: of = fonte oficial (ANP, agência, governo) · me = mercado (Sindigás, Abegás, empresas, Reclame Aqui) · im = imprensa · an = análise do Radar
- conf:{ind:["im","im","me","me","im","of"],at:["im","im","an","me"],op:["me","me","of","an","of"],bench:["me","me","me","me","im","im","me"],inov:["im","im","im","im","im","me","im","of"],rec:["an","an","an","an","an"]},
+ conf:{ind:["im","im","me","me","im","of"],at:["im","im","an","me","im"],op:["me","me","of","an","of"],bench:["me","me","me","me","im","im","me"],inov:["im","im","im","im","im","me","im","of"],rec:["an","an","an","an","an"]},
  // desdobramentos das recomendações (Thiago atualiza status, responsável e próximo passo)
  desd:[
   {st:"A discutir",resp:"Comercial · Condomínios",prox:"Validar a simulação por apartamento, começando pela Bahia"},
@@ -737,7 +738,7 @@ const B={
   {st:"A discutir",resp:"Marketing",prox:"Roteiro do primeiro vídeo"}
  ],
  // arquivo de edições (mais nova primeiro)
- eds:[{n:2,d:"2026-12-02",dl:"02/12/2026 · Geral",t:"GLP de Mataripe sobe 16,29% em dezembro e botijão pode subir até R$ 12 na Bahia",u:"newsletter/2026-12-02.html"},{n:1,d:"2026-11-29",dl:"29/11/2026 · Condomínios",t:"Fevereiro vai pesar na conta do condomínio",u:"newsletter/condominios-2026-11-29.html"},{n:1,d:"2026-11-29",dl:"29/11/2026 · Geral",t:"Supergasbras sobe para 3º e o gás natural acelera nos prédios",u:"newsletter/2026-11-29.html"}],
+ eds:[{n:2,d:"2026-12-02",dl:"02/12/2026 · semana de 26/11 a 02/12",t:"GLP de Mataripe sobe 16,29% em dezembro e botijão pode subir até R$ 12 na Bahia",u:"newsletter/2026-12-02.html"},{n:1,d:"2026-11-29",dl:"29/11/2026 · Condomínios",t:"Fevereiro vai pesar na conta do condomínio",u:"newsletter/condominios-2026-11-29.html"},{n:1,d:"2026-11-29",dl:"29/11/2026 · Geral",t:"Supergasbras sobe para 3º e o gás natural acelera nos prédios",u:"newsletter/2026-11-29.html"}],
  // link do formulário de inscrição (preencher quando o formulário for publicado)
  sub:"https://tally.so/r/o9GgpO"
 };
@@ -1890,6 +1891,7 @@ if(document.readyState==="complete")setTimeout(start,300);else addEventListener(
    tema: mercado | regulacao | expansao | resultados | sustentabilidade | comunicacao | social
    ========================================================= */
 const NEWS = [
+ {d:"2026-12-02",dl:"2 dez 2026",seg:"GN",uf:"BR",tema:"regulacao",co:"CNPE / MME · IBP, Abrace, ABiogás",t:"Meta de biometano para 2027 divide indústria e produtores: 0,5% ou 1,5%",s:"Na Consulta Pública MME nº 234/2026, oito entidades (IBP, Abrace, Abiquim, Abpip, Abraget, Abiape, Abividro e Aspacer) pediram em 1º/12 que o CNPE mantenha a meta de 0,5% em 2027, em vez de 1%, porque nenhum CGOB foi emitido e a plataforma de certificação ainda não opera. Em 2/12, a ABiogás, com a Abrema, propôs 1,5% em 2027 e metas indicativas de 3% a 6% até 2031. A meta define quanto biometano os supridores de gás natural terão de comprovar e pode pesar no custo do gás.",src:"Cenário Energia e Agência iNFRA · 02/12/26",u:"https://cenarioenergia.com.br/2026/12/02/entidades-defendem-manter-meta-biometano-2027-gargalos-cgob/",cli:["industrial","comercial","residencial"]},
  {d:"2026-12-01",dl:"1 dez 2026",seg:"GLP",uf:"BA",tema:"precos",co:"Acelen (Refinaria de Mataripe) / Sinrevgas",t:"GLP de Mataripe sobe 16,29% em dezembro e botijão pode subir até R$ 12 na Bahia",s:"Desde 1º/12 a tonelada do GLP vendido às distribuidoras na Bahia passou de R$ 4.664,90 para R$ 5.424,90 (+R$ 760), segundo reajuste na Refinaria de Mataripe, operada pela Acelen. Somado à alta de 17,5% de 1º/11, o acumulado chega a cerca de 36,6% desde outubro. O Sinrevgas estima repasse de R$ 10 a R$ 12 no P13, a depender das revendas.",src:"A Tarde · 01/12/26",u:"https://atarde.com.br/bahia/gas-de-cozinha-fica-1629-mais-caro-na-bahia-em-dezembro-1411245",cli:["residencial","comercial","industrial","agro"]},
  {d:"2026-12-01",dl:"1 dez 2026",seg:"GLP",uf:"BA",tema:"social",co:"Revendas de Feira de Santana / Gás do Povo",t:"Botijão vai de R$ 125 para R$ 135 em Feira de Santana e revenda ameaça suspender o Gás do Povo",s:"Com a alta de 16,29% no GLP da Acelen para as distribuidoras da Bahia, um revendedor de Feira de Santana diz que o P13 na portaria passa de R$ 125 para R$ 135 quando o estoque antigo acabar, o quarto reajuste seguido. Como o programa não teve o valor reajustado, ele afirma que passará a pagar mais do que recebe e prevê suspender as entregas do Gás do Povo no fim da semana. O sindicato das revendas fala em capital de giro apertado.",src:"Acorda Cidade · 01/12/26",u:"https://www.acordacidade.com.br/feira-de-santana/gas-de-cozinha-sobe-r-10-na-bahia-e-revendas-alertam-para-risco-de-suspensao-do-gas-do-povo-em-feira-de-santana/",cli:["residencial"],rev:true},
  {d:"2026-11-30",dl:"30 nov 2026",seg:"GLP",uf:"MS",tema:"precos",co:"Procon Dourados",t:"Botijão varia até R$ 20 em Dourados e chega a R$ 145 com entrega",s:"Pesquisa do Procon em 17 revendas, feita em 24/11: na retirada, o P13 vai de R$ 115 a R$ 135; com entrega, de R$ 128 a R$ 145. A média com entrega ficou em R$ 133,52, alta de 0,47% sobre julho (R$ 132,89).",src:"A Crítica · 30/11/26",u:"https://acritica.net/noticias/gas-de-cozinha-varia-ate-r-20-em-dourados-e-botijao-pode-custar-r-145-com-entrega/",cli:["residencial","comercial"]},
