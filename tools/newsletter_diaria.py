@@ -2,7 +2,8 @@
 """Gera o Boletim diário do Radar do Mercado em HTML para e-mail.
 
 Uso: python3 tools/newsletter_diaria.py [index.html] [saida.html] [AAAA-MM-DD]
-Lê os dados do index.html (NEWS, PRICE, RA, LIC_UF) e escreve um HTML com
+Lê os dados do index.html (NEWS, PRICE, RA, LIC_UF, Boletim DSI, Condomínios, Preço Condomínio,
+Redes sociais, Inovação, Utilities e PDD) e escreve um HTML com
 estilos inline e bgcolor em cada bloco colorido (compatível com Outlook e Mail do iPhone).
 Mesmo visual da edição Condomínios aprovada pelo Thiago. Nunca falar de telemetria.
 """
@@ -17,7 +18,7 @@ E = lambda s: html.escape(str(s or ""), quote=True)
 MES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
 DIA = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo"]
 
-def extrair(nomes):
+def extrair(nomes, src=None):
     js = r"""
 const fs=require('fs');const s=fs.readFileSync(process.argv[1],'utf8');const out={};
 for(const n of JSON.parse(process.argv[2])){
@@ -29,7 +30,7 @@ for(const n of JSON.parse(process.argv[2])){
   try{out[n]=eval('('+s.slice(i,j+1)+')')}catch(e){out[n]=null}
 }
 console.log(JSON.stringify(out));"""
-    r = subprocess.run(["node", "-e", js, SRC, json.dumps(nomes)], capture_output=True, text=True, check=True)
+    r = subprocess.run(["node", "-e", js, src or SRC, json.dumps(nomes)], capture_output=True, text=True, check=True)
     return json.loads(r.stdout)
 
 D = extrair(["NEWS", "PRICE", "RA", "LIC_UF"])
@@ -37,6 +38,41 @@ NEWS = sorted(D["NEWS"] or [], key=lambda n: n.get("d", ""), reverse=True)
 PRICE = D["PRICE"] or []
 RA = D["RA"] or []
 LIC = D["LIC_UF"] or []
+
+
+# ---- seções novas: cada bloco é lido só dentro dos seus marcadores ----
+import base64, tempfile, os
+FULL = open(SRC, encoding="utf-8").read()
+def bloco(k):
+    a, b = FULL.find(f"<!--{k}:INICIO-->"), FULL.find(f"<!--{k}:FIM-->")
+    return FULL[a:b] if a >= 0 and b > a else ""
+def ler(txt, nomes):
+    if not txt:
+        return {n: None for n in nomes}
+    f = tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8"); f.write(txt); f.close()
+    try:
+        return extrair(nomes, f.name)
+    except Exception:
+        return {n: None for n in nomes}
+    finally:
+        os.unlink(f.name)
+semtel = lambda t: "telemetr" not in json.dumps(t, ensure_ascii=False).lower()
+limpa = lambda h: re.sub(r"<(?!/?b>)[^>]+>", "", h or "")
+BOL = ler(bloco("BOLETIM"), ["B"])["B"] or {}
+CDX = extrair(["CD_PRICE", "CD_NEWS"])
+CDP = [c for c in (CDX["CD_PRICE"] or []) if semtel(c)][:3]
+RED = ler(bloco("REDES"), ["T"])["T"] or []
+CGD = ler(bloco("CONGENERES"), ["D"])["D"] or {}
+UTN = ler(bloco("UTILITIES"), ["N"])["N"] or []
+PDT = ler(bloco("PDD"), ["T"])["T"] or []
+PRC = {}
+m = re.search(r'id="precoSrc">\s*([A-Za-z0-9+/=\s]+?)\s*</script>', bloco("PRECO"))
+if m:
+    try:
+        doc_preco = base64.b64decode(re.sub(r"\s", "", m.group(1))).decode("utf-8")
+        PRC = ler("<script>" + doc_preco + "</script>", ["pracas", "MED"])
+    except Exception:
+        PRC = {}
 
 ontem = (HOJE - dt.timedelta(days=2)).isoformat()
 novas = [n for n in NEWS if n.get("d", "") >= ontem] or NEWS[:6]
@@ -66,6 +102,18 @@ def nodate(s):  # evita que o celular transforme datas em link
     return re.sub(r"(\d)/(\d)", r"\1/&#8203;\2", s)
 SEG = {"GLP": ("GLP", "#FF5A1F"), "GN": ("Gás natural", "#2F5FA7"), "BioGL": ("BioGL", "#2E7D5B")}
 
+
+def secao(rotulo, titulo, inner, link, txt_link, pad="36px 36px 8px"):
+    parts.append(row(lab(rotulo) + ttl(titulo), pad))
+    parts.append(row(inner + f'<div style="padding-top:10px"><a href="{RADAR}{link}" style="font-size:13px;font-weight:800;color:#FF5A1F;text-decoration:none">{txt_link} →</a></div>', "6px 36px 0"))
+def lista(itens):
+    return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">' + "".join(itens) + "</table>"
+def li(titulo, texto, meta="", destaque=None):
+    d = f'<td align="right" valign="top" style="padding:12px 0 12px 10px;border-top:1px solid #EEE9E2;font-size:15px;font-weight:900;color:#141414;white-space:nowrap">{destaque}</td>' if destaque else ""
+    mt = f'<br><span style="font-size:12px;color:#8a8a8a">{meta}</span>' if meta else ""
+    return (f'<tr><td valign="top" style="padding:12px 0;border-top:1px solid #EEE9E2;font-size:14px;line-height:1.5;color:#3d3d40">'
+            f'<b style="color:#141414">{titulo}</b><br>{texto}{mt}</td>{d}</tr>')
+
 data_txt = f"{DIA[HOJE.weekday()]}, {HOJE.day} de {MES[HOJE.month-1]} de {HOJE.year}"
 row = lambda inner, pad="34px 36px 8px": f'<tr><td style="padding:{pad}">{inner}</td></tr>'
 
@@ -79,6 +127,13 @@ if p13:
                  f'<div style="font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:#FFE3D6">Botijão P13 · última pesquisa da ANP</div>'
                  f'<div style="font-size:52px;line-height:1;font-weight:900;color:#ffffff;letter-spacing:-1.5px;padding-top:6px">R$ ' + f'{p13["v"]:.2f}'.replace(".", ",") +
                  f'</div><div style="font-size:13px;color:#ffffff;padding-top:8px">{nodate(E(p13.get("l", "")))}</div></td></tr></table></td></tr>')
+
+tres = [limpa(t) for t in (BOL.get("tres") or []) if semtel(t)][:3]
+if tres:
+    itens = "".join(f'<tr><td width="44" valign="top" style="padding:12px 0">{num(i)}</td><td style="padding:12px 0;font-size:15px;line-height:1.5;color:#3d3d40;{"border-bottom:1px solid #EEE9E2;" if i < len(tres) else ""}">{nodate(t)}</td></tr>' for i, t in enumerate(tres, 1))
+    ed = E(re.sub(r"^Edição de ", "", BOL.get("ed", "")))
+    secao("Boletim DSI · " + (re.sub(r"^.*?semana", "semana", BOL.get("ed", "")) or "a semana"), "A semana em 3 pontos", lista([itens]), "#boletim", "Ler o boletim completo", "34px 36px 8px")
+
 
 if top:
     itens = ""
@@ -102,6 +157,45 @@ if resto:
     parts.append(row(lab("Notícias") + ttl("Também no radar"), "34px 36px 8px"))
     parts.append(row(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">{cards}</table>', "6px 36px 0"))
 
+if CDP:
+    itens = [li(E(c.get("e", "")), E(curto(c.get("m", ""), 200)), nodate(E((c.get("t", "") + " · " + c.get("v", "")).strip(" ·")))) for c in CDP]
+    secao("Condomínios", "Reajustes que chegam aos prédios", lista(itens), "#condominios", "Ver Condomínios")
+
+pr = [x for x in (PRC.get("pracas") or []) if isinstance(x, dict) and x.get("m3")]
+if pr:
+    pr = sorted(pr, key=lambda x: -x["m3"])[:5]
+    itens = [li(E(x["p"]), E(x.get("c", "")), "", "R$ " + f'{x["m3"] * 1.25:.2f}'.replace(".", ",") + "/kg") for x in pr]
+    med = PRC.get("MED")
+    intro = f'<div style="font-size:14px;line-height:1.5;color:#3d3d40;padding-bottom:6px">Até quanto o GLP a granel pode custar para empatar com a conta de gás natural em cada praça. Mediana do granel nos condomínios: <b style="color:#141414">R$ {str(med).replace(".", ",")}/kg</b>.</div>' if med else ""
+    secao("Preço Condomínio", "GLP a granel × gás natural", intro + lista(itens), "#precocond", "Ver o estudo de preço")
+
+red = [t for t in RED if semtel(t)][:3]
+if red:
+    TOM = {"neg": ("Negativo", "#D33100"), "pos": ("Positivo", "#2E7D5B"), "mix": ("Dividido", "#8a5d00")}
+    itens = [li(E(t.get("t", "")), E(curto(t.get("txt", ""), 200)), chip(*TOM.get(t.get("tom"), ("", "#7A7A7A"))) + f' &nbsp;{E(" · ".join(t.get("onde") or []))}') for t in red]
+    secao("Redes sociais · Residencial", "O que síndicos e moradores estão falando", lista(itens), "#redes", "Ver Redes sociais")
+
+inov = []
+for co in (CGD.get("CO") or []):
+    for it in (co.get("inov") or [])[:1]:
+        if semtel(it) and len(inov) < 4:
+            fonte = (it.get("src") or [["fonte", RADAR + "#congeneres"]])[0]
+            inov.append(li(E(co.get("n", "")), E(curto(it.get("t", ""), 190)), f'<a href="{E(fonte[1])}" style="color:#FF5A1F;font-weight:700;text-decoration:none">{E(fonte[0])}</a>'))
+if inov:
+    secao("Inovação", "O que os concorrentes estão inovando", lista(inov), "#congeneres", "Ver Inovação")
+
+utn = [n for n in UTN if isinstance(n, list) and len(n) >= 8 and semtel(n)][:3]
+if utn:
+    itens = [li(E(n[3]), E(curto(n[5], 200)), f'{E(n[2])} · {nodate(E(n[0]))} · <a href="{E(n[7])}" style="color:#FF5A1F;font-weight:700;text-decoration:none">{E(n[6])}</a>') for n in utn]
+    secao("Utilities", "Inovação e NPS nas concessionárias", lista(itens), "#utilities", "Ver Utilities")
+
+pdt = [t for t in PDT if isinstance(t, list) and len(t) >= 9 and t[4] in ("up", "dn") and semtel(t)][:4]
+if pdt:
+    SETA = {"up": ("▲ Sobe", "#D33100"), "dn": ("▼ Cai", "#2E7D5B")}
+    itens = [li(E(t[0]), limpa(t[3]), E(t[2]), f'<span style="color:{SETA[t[4]][1]};font-size:13px">{SETA[t[4]][0]}</span>') for t in pdt]
+    secao("PDD", "Inadimplência nas utilities de energia e gás", lista(itens), "#pdd", "Ver PDD")
+
+
 if lic:
     linhas = ""
     for l in lic:
@@ -124,7 +218,7 @@ if ra:
     parts.append(row(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border:1px solid #EEE9E2"><tr><td style="padding:8px 12px;font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#8a8a8a">Empresa</td><td align="right" style="padding:8px 12px;font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#8a8a8a">Nota</td><td align="right" style="padding:8px 12px;font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#8a8a8a">Resposta</td></tr>{linhas}</table>', "6px 36px 0"))
 
 parts.append(f'<tr><td align="center" style="padding:38px 36px 10px"><table role="presentation" cellpadding="0" cellspacing="0" align="center"><tr><td bgcolor="#141414" align="center" style="background-color:#141414;border-radius:40px;padding:16px 32px"><a href="{RADAR}" style="color:#ffffff;font-size:16px;font-weight:800;text-decoration:none">Abrir o Radar completo &nbsp;→</a></td></tr></table>'
-             f'<div style="font-size:13px;color:#6b6b6b;padding-top:12px">Preços, market share, notícias por estado, licitações, reputação, condomínios e redes sociais.</div></td></tr>')
+             f'<div style="font-size:13px;color:#6b6b6b;padding-top:12px">Preços, market share, notícias por estado, licitações, reputação, condomínios, preço condomínio, redes sociais, inovação, utilities e PDD.</div></td></tr>')
 parts.append(f'<tr><td style="padding:24px 36px 30px"><div style="border-top:1px solid #EEE9E2;padding-top:18px;font-size:11.5px;line-height:1.6;color:#8a8a8a"><b style="color:#141414">Radar do Mercado · Boletim diário</b> · {E(HOJE.strftime("%d/%m/%Y"))}<br>Dados públicos de ANP, Sindigás, Abegás, agências reguladoras, Reclame Aqui, portais de licitação e imprensa, com a fonte de cada item. Uso interno Supergasbras. <a href="{ASSINAR}" style="color:#D33100;font-weight:700;text-decoration:none">Indique a newsletter a um colega →</a></div></td></tr>')
 
 preheader = E(manchete["t"] if manchete else "Boletim diário do Radar do Mercado")
