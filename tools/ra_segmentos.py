@@ -34,7 +34,7 @@ for c, S in D.items():
     for x in S.values(): T += x
     if not T["ev_e"]: continue
     ce = nota(ir, T); row = {}
-    for s in ["res", "com", "ind", "agro", "ni"]:
+    for s in ["res", "p13", "com", "ind", "agro", "ni"]:
         x = S.get(s, collections.Counter())
         if not (x["all_n"] + x["ev_n"]): continue
         e = x["ev_e"]
@@ -45,7 +45,7 @@ for c, S in D.items():
                   round(100 * x["ev_so"] / e) if e else None, round(100 * x["ev_d"] / e) if e else None]
     seg[c] = row
 old = re.search(r"const RA_SEG=(\{.*?\});\n", h)
-cur = json.loads(old.group(1)); cur.update(seg)
+cur = json.loads(old.group(1)); cur.update(seg)  # empresas sem dado novo mantêm o anterior
 h = h[:old.start()] + "const RA_SEG=" + json.dumps(cur, ensure_ascii=False) + ";\n" + h[old.end():]
 h = re.sub(r"// \[nota estimada, avaliações, % das queixas recentes, temas, % resolvidas, % voltariam\] · amostra de [\d/]+",
            "// [nota estimada, avaliações, % das queixas recentes, temas, % resolvidas, % voltariam] · amostra de " + data, h)
