@@ -3298,10 +3298,10 @@ $$(".rv").forEach(el=>io.observe(el));
 setTimeout(()=>{$$(".rv").forEach(el=>{el.classList.add("in");el.querySelectorAll(".fill").forEach(f=>f.style.width=f.dataset.w+"%")})},2500);
 
 /* rail active + fab */
-const secs=["visao","share","precos","dados","mapa","noticias","empresas","tendencias","comunicacao","reputacao","condominios","agro","licitacoes"].map(id=>document.getElementById(id));
+const navSecs=()=>[...new Set([...document.querySelectorAll("nav.rail a[data-nav]")].map(a=>(a.getAttribute("href")||"").slice(1)))].map(id=>id&&document.getElementById(id)).filter(Boolean);
 addEventListener("scroll",()=>{
   $("#fab").classList.toggle("show",scrollY>600);
-  let cur="visao";secs.forEach(s=>{if(s.getBoundingClientRect().top<140)cur=s.id});
+  let cur="visao",best=-1e9;navSecs().forEach(s=>{const t=s.getBoundingClientRect().top;if(t<140&&t>best){best=t;cur=s.id}});
   $$("[data-nav]").forEach(a=>{const on=a.getAttribute("href")==="#"+cur;if(on&&!a.classList.contains("on")){const r=a.parentElement,ar=a.getBoundingClientRect(),rr=r.getBoundingClientRect();if(ar.bottom>rr.bottom)r.scrollTop+=ar.bottom-rr.bottom+8;else if(ar.top<rr.top)r.scrollTop-=rr.top-ar.top+8;if(ar.right>rr.right)r.scrollLeft+=ar.right-rr.right+8;else if(ar.left<rr.left)r.scrollLeft-=rr.left-ar.left+8;}a.classList.toggle("on",on)});
 },{passive:true});
 $("#fab").onclick=()=>scrollTo({top:0,behavior:"smooth"});
