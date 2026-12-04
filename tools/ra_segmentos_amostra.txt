@@ -1,0 +1,54 @@
+Consigaz com all n=6 r=6 | cobr=5 exec=5 abast=2 seg=1 contr=3 med=2
+Consigaz ind all n=2 r=2 | cobr=2 exec=0 abast=1 seg=0 contr=1 med=1
+Consigaz ni all n=40 r=38 | cobr=28 exec=13 abast=5 seg=1 contr=4 med=8
+Consigaz res all n=50 r=49 | cobr=32 exec=26 abast=21 seg=6 contr=11 med=16
+Copa com all n=7 r=5 | cobr=5 exec=3 abast=3 seg=0 contr=4 med=0
+Copa ni all n=49 r=40 | cobr=30 exec=10 abast=11 seg=1 contr=17 med=2
+Copa res all n=42 r=40 | cobr=27 exec=14 abast=11 seg=3 contr=31 med=14
+Nacional com all n=22 r=22 | cobr=8 exec=8 abast=10 seg=2 contr=8 med=1
+Nacional ind all n=1 r=1 | cobr=1 exec=1 abast=1 seg=0 contr=1 med=0
+Nacional ni all n=24 r=24 | cobr=7 exec=6 abast=8 seg=0 contr=4 med=1
+Nacional res all n=53 r=48 | cobr=26 exec=24 abast=14 seg=16 contr=12 med=4
+Supergasbras agro all n=1 r=1 | cobr=0 exec=1 abast=0 seg=1 contr=1 med=0
+Supergasbras com all n=14 r=13 | cobr=7 exec=5 abast=9 seg=1 contr=7 med=1
+Supergasbras ni all n=35 r=28 | cobr=18 exec=17 abast=16 seg=3 contr=9 med=4
+Supergasbras res all n=48 r=43 | cobr=23 exec=30 abast=19 seg=5 contr=16 med=17
+Ultragaz com all n=7 r=4 | cobr=3 exec=3 abast=6 seg=0 contr=4 med=1
+Ultragaz ni all n=30 r=17 | cobr=12 exec=8 abast=10 seg=0 contr=6 med=4
+Ultragaz res all n=61 r=38 | cobr=39 exec=27 abast=19 seg=9 contr=23 med=18
+Consigaz com ev n=7 e=7 sc=25 so=3 d=4 | cobr=5 exec=4 abast=4 seg=0 contr=1 med=1
+Consigaz ind ev n=1 e=1 sc=0 so=0 d=0 | cobr=1 exec=1 abast=0 seg=0 contr=0 med=1
+Consigaz ni ev n=38 e=38 sc=244 so=29 d=29 | cobr=23 exec=11 abast=10 seg=0 contr=5 med=4
+Consigaz res ev n=53 e=53 sc=304 so=39 d=28 | cobr=28 exec=32 abast=13 seg=11 contr=12 med=13
+Copa com ev n=8 e=8 sc=60 so=8 d=5 | cobr=5 exec=1 abast=5 seg=1 contr=4 med=0
+Copa ind ev n=1 e=1 sc=0 so=0 d=0 | cobr=1 exec=0 abast=1 seg=1 contr=0 med=1
+Copa ni ev n=40 e=40 sc=278 so=32 d=22 | cobr=18 exec=9 abast=10 seg=1 contr=9 med=4
+Copa res ev n=51 e=51 sc=355 so=48 d=30 | cobr=37 exec=11 abast=18 seg=3 contr=25 med=13
+Nacional com ev n=14 e=14 sc=22 so=4 d=2 | cobr=5 exec=4 abast=7 seg=1 contr=5 med=1
+Nacional ind ev n=1 e=1 sc=7 so=1 d=1 | cobr=0 exec=1 abast=1 seg=0 contr=0 med=0
+Nacional ni ev n=25 e=25 sc=76 so=11 d=9 | cobr=14 exec=5 abast=7 seg=1 contr=9 med=3
+Nacional res ev n=60 e=60 sc=167 so=30 d=17 | cobr=36 exec=24 abast=10 seg=14 contr=22 med=15
+Supergasbras com ev n=14 e=14 sc=92 so=10 d=9 | cobr=8 exec=6 abast=6 seg=2 contr=6 med=1
+Supergasbras ni ev n=31 e=31 sc=248 so=27 d=24 | cobr=13 exec=9 abast=11 seg=0 contr=6 med=4
+Supergasbras res ev n=54 e=54 sc=426 so=47 d=39 | cobr=21 exec=28 abast=21 seg=12 contr=15 med=14
+Ultragaz com ev n=5 e=5 sc=20 so=3 d=2 | cobr=3 exec=2 abast=4 seg=0 contr=2 med=0
+Ultragaz ni ev n=35 e=35 sc=294 so=32 d=28 | cobr=15 exec=9 abast=16 seg=2 contr=10 med=5
+Ultragaz res ev n=60 e=60 sc=401 so=47 d=43 | cobr=33 exec=22 abast=36 seg=6 contr=19 med=4
+Comgás com ev n=1 e=1 sc=8 so=1 d=1 | cobr=1 exec=0 abast=0 seg=0 contr=1 med=0
+Comgás ni all n=18 r=2 | cobr=5 exec=7 abast=2 seg=0 contr=3 med=1
+Comgás ni ev n=38 e=38 sc=189 so=24 d=26 | cobr=18 exec=10 abast=2 seg=1 contr=10 med=4
+Comgás res all n=30 r=1 | cobr=20 exec=21 abast=7 seg=2 contr=9 med=11
+Comgás res ev n=60 e=60 sc=255 so=36 d=27 | cobr=30 exec=31 abast=13 seg=2 contr=21 med=12
+Compagas com all n=1 r=1 | cobr=0 exec=0 abast=0 seg=0 contr=0 med=0
+Compagas com ev n=2 e=2 sc=17 so=2 d=2 | cobr=0 exec=1 abast=1 seg=1 contr=0 med=0
+Compagas ni all n=29 r=29 | cobr=18 exec=2 abast=2 seg=0 contr=2 med=5
+Compagas ni ev n=31 e=31 sc=234 so=29 d=26 | cobr=21 exec=2 abast=4 seg=0 contr=4 med=6
+Compagas res all n=20 r=19 | cobr=8 exec=11 abast=7 seg=2 contr=7 med=1
+Compagas res ev n=17 e=17 sc=140 so=16 d=15 | cobr=5 exec=8 abast=7 seg=2 contr=5 med=1
+Naturgy agro all n=1 r=0 | cobr=0 exec=0 abast=0 seg=0 contr=0 med=0
+Naturgy com ev n=1 e=1 sc=8 so=1 d=1 | cobr=1 exec=1 abast=0 seg=0 contr=0 med=0
+Naturgy ind all n=1 r=0 | cobr=0 exec=1 abast=0 seg=0 contr=0 med=0
+Naturgy ni all n=18 r=7 | cobr=11 exec=5 abast=2 seg=0 contr=7 med=4
+Naturgy ni ev n=34 e=34 sc=233 so=25 d=26 | cobr=23 exec=9 abast=3 seg=0 contr=8 med=6
+Naturgy res all n=29 r=7 | cobr=18 exec=20 abast=10 seg=5 contr=12 med=10
+Naturgy res ev n=65 e=65 sc=390 so=49 d=38 | cobr=38 exec=42 abast=26 seg=8 contr=19 med=24
