@@ -1,104 +1,110 @@
 {
   ".github/workflows/pages.yml": {
-    "mtime": 1796834780.6420758,
-    "seen": 1796834790.7974176,
+    "mtime": 1796899941.6543255,
+    "seen": 1796899950.3868046,
     "ast_hash": "63b27f16b1941c2702a62f93fed6b437",
     "semantic_hash": ""
   },
   "tools/newsletter_condominios.py": {
-    "mtime": 1796834780.6471238,
-    "seen": 1796834790.7974226,
+    "mtime": 1796899941.6594186,
+    "seen": 1796899950.3868086,
     "ast_hash": "03cdf2f06123a61e0e635544e8d4b2b3",
     "semantic_hash": ""
   },
   "tools/newsletter_diaria.py": {
-    "mtime": 1796834780.6481335,
-    "seen": 1796834790.7974255,
+    "mtime": 1796899941.6602852,
+    "seen": 1796899950.3868117,
     "ast_hash": "055877017a7e488228158c251df4baef",
     "semantic_hash": ""
   },
   "tools/ra_segmentos.py": {
-    "mtime": 1796834780.6481335,
-    "seen": 1796834790.7974281,
+    "mtime": 1796899941.6602852,
+    "seen": 1796899950.386814,
     "ast_hash": "6aec9336ec5f547d515994dc80c0a9df",
     "semantic_hash": ""
   },
   "tools/ra_segmentos_ws.sh": {
-    "mtime": 1796834780.6481335,
-    "seen": 1796834790.797431,
+    "mtime": 1796899941.6602852,
+    "seen": 1796899950.386817,
     "ast_hash": "05d9fb1590518f7352c19fcb3f88b66c",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1796834780.6420758,
-    "seen": 1796834790.7974334,
+    "mtime": 1796899941.6543255,
+    "seen": 1796899950.3868196,
     "ast_hash": "2bdcc036f66c9b3d921dd06af37137ef",
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1796834780.6461236,
-    "seen": 1796834790.797436,
-    "ast_hash": "ffae89e7d474a706a030adf6de063d51",
+    "mtime": 1796899941.6574187,
+    "seen": 1796899950.386822,
+    "ast_hash": "f301efcd74c485af467d742dc460654a",
     "semantic_hash": ""
   },
   "newsletter/2026-11-29.html": {
-    "mtime": 1796834780.6461236,
-    "seen": 1796834790.7974381,
+    "mtime": 1796899941.6584187,
+    "seen": 1796899950.3868244,
     "ast_hash": "48b698b1030b74436e4023a7ad9c3835",
     "semantic_hash": ""
   },
   "newsletter/2026-12-02.html": {
-    "mtime": 1796834780.646928,
-    "seen": 1796834790.7974405,
+    "mtime": 1796899941.658849,
+    "seen": 1796899950.3868268,
     "ast_hash": "a963eb7901447ca24a6b415a6a5ece8e",
     "semantic_hash": ""
   },
   "newsletter/2026-12-03.html": {
-    "mtime": 1796834780.646928,
-    "seen": 1796834790.7974434,
+    "mtime": 1796899941.658849,
+    "seen": 1796899950.3868291,
     "ast_hash": "1902f42121078072c2e38667dd4a6ab2",
     "semantic_hash": ""
   },
   "newsletter/2026-12-04.html": {
-    "mtime": 1796834780.646928,
-    "seen": 1796834790.7974455,
+    "mtime": 1796899941.658849,
+    "seen": 1796899950.3868315,
     "ast_hash": "6701c925b8b82bb88beebebe19e10004",
     "semantic_hash": ""
   },
   "newsletter/2026-12-05.html": {
-    "mtime": 1796834780.6471238,
-    "seen": 1796834790.797448,
+    "mtime": 1796899941.658849,
+    "seen": 1796899950.386834,
     "ast_hash": "7b88eb6b32c0f07479264b63ce4bf68c",
     "semantic_hash": ""
   },
   "newsletter/2026-12-08.html": {
-    "mtime": 1796834780.6471238,
-    "seen": 1796834790.7974503,
+    "mtime": 1796899941.6594186,
+    "seen": 1796899950.3868363,
     "ast_hash": "429f37ec343f4cb0cebd63960e84d62a",
     "semantic_hash": ""
   },
   "newsletter/condominios-2026-11-29.html": {
-    "mtime": 1796834780.6471238,
-    "seen": 1796834790.7974548,
+    "mtime": 1796899941.6594186,
+    "seen": 1796899950.3868437,
     "ast_hash": "3be2c00a3b813eb41b9c20ae3a797746",
     "semantic_hash": ""
   },
   "tools/ra_segmentos_amostra.txt": {
-    "mtime": 1796834780.6481335,
-    "seen": 1796834790.7974572,
+    "mtime": 1796899941.6602852,
+    "seen": 1796899950.3868463,
     "ast_hash": "f5d8b966dc0b9c686cf03a95146ba9c9",
     "semantic_hash": ""
   },
   ".github/workflows/graphify.yml": {
-    "mtime": 1796834780.6417289,
-    "seen": 1796834790.7974086,
+    "mtime": 1796899941.6539435,
+    "seen": 1796899950.3867967,
     "ast_hash": "42bc6131ffb75d78697ee60424befa2c",
     "semantic_hash": ""
   },
   "newsletter/2026-12-09.html": {
-    "mtime": 1796834780.6471238,
-    "seen": 1796834790.7974524,
+    "mtime": 1796899941.6594186,
+    "seen": 1796899950.3868382,
     "ast_hash": "61e556aeb342ab5405eeb6ba48d3980d",
+    "semantic_hash": ""
+  },
+  "newsletter/2026-12-10.html": {
+    "mtime": 1796899941.6594186,
+    "seen": 1796899950.3868408,
+    "ast_hash": "6f93dc08bf8e1d1fa4b1be30d931a753",
     "semantic_hash": ""
   }
 }
