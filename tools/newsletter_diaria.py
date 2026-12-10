@@ -87,6 +87,23 @@ p13 = PRICE[-1] if PRICE else None
 lic = sorted([l for l in LIC if HOJE.isoformat() <= l.get("d", "") <= (HOJE + dt.timedelta(days=10)).isoformat()], key=lambda l: l["d"])[:6]
 ra = sorted([r for r in RA if r.get("s") == "GLP" and r.get("nota") is not None], key=lambda r: -r["nota"])
 
+# ---- edição personalizada para inscritos (opcional; sem variáveis, gera a edição completa de sempre) ----
+# RADAR_TEMAS: temas marcados no formulário de inscrição, separados por "|"; RADAR_NOME: primeiro nome do inscrito.
+import os
+_T = os.environ.get("RADAR_TEMAS", "").strip()
+TEMAS = [t.strip() for t in _T.split("|") if t.strip()] or None
+NOME = os.environ.get("RADAR_NOME", "").strip()
+def quer(*nomes):
+    return TEMAS is None or any(n in TEMAS for n in nomes)
+lim30 = (HOJE - dt.timedelta(days=30)).isoformat()
+agbio = []
+if TEMAS and quer("Agronegócio", "BioGL e biometano"):
+    usados = {id(n) for n in novas[:10]}
+    def _ok(n):
+        cl = n.get("cli") or []
+        return (("agro" in cl and "Agronegócio" in TEMAS) or (("biogl" in cl or n.get("tema") == "sustentabilidade") and "BioGL e biometano" in TEMAS))
+    agbio = [n for n in NEWS if n.get("d", "") >= lim30 and id(n) not in usados and _ok(n)][:4]
+
 def lab(t, c="#FF5A1F"):
     return f'<div style="font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:{c}">{E(t)}</div>'
 def ttl(t):
@@ -122,11 +139,20 @@ parts.append(f'<tr><td bgcolor="#141414" style="background-color:#141414;padding
              f'<div style="font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#9a9a9a;padding-top:22px">{E(data_txt)}</div>'
              f'<div style="font-size:30px;line-height:1.12;font-weight:800;color:#ffffff;letter-spacing:-.8px;padding:10px 0 12px">{E(manchete["t"]) if manchete else "Sem novidades relevantes desde ontem."}</div>'
              f'<div style="font-size:15px;line-height:1.5;color:#C9C9C9;padding-bottom:26px">{E(curto(manchete.get("s"), 220)) if manchete else ""}</div></td></tr>')
-if p13:
+if p13 and quer("Preços e reajustes", "Market share e vendas"):
     parts.append(f'<tr><td bgcolor="#141414" style="background-color:#141414;padding:0 36px 32px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#FF5A1F" style="border-collapse:collapse;background-color:#FF5A1F;border-radius:18px"><tr><td style="padding:20px 24px">'
                  f'<div style="font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:#FFE3D6">Botijão P13 · última pesquisa da ANP</div>'
                  f'<div style="font-size:52px;line-height:1;font-weight:900;color:#ffffff;letter-spacing:-1.5px;padding-top:6px">R$ ' + f'{p13["v"]:.2f}'.replace(".", ",") +
                  f'</div><div style="font-size:13px;color:#ffffff;padding-top:8px">{nodate(E(p13.get("l", "")))}</div></td></tr></table></td></tr>')
+
+if NOME or TEMAS:
+    ola = f"Olá, {E(NOME)}! " if NOME else ""
+    tm = f'Esta edição traz os temas que você escolheu: <b style="color:#141414">{E(", ".join(TEMAS))}</b>.' if TEMAS else ""
+    parts.append(row(f'<div style="font-size:14.5px;line-height:1.55;color:#3d3d40">{ola}{tm}</div>', "26px 36px 0"))
+if agbio:
+    itens = [li(E(n["t"]), E(curto(n.get("s"), 200)), f'{E(n.get("uf", ""))} · {nodate(E(n.get("dl", "")))} · <a href="{E(n.get("u", RADAR))}" style="color:#FF5A1F;font-weight:700;text-decoration:none">{E(n.get("src", "fonte"))}</a>') for n in agbio]
+    rot = " e ".join([t for t, k in (("Agronegócio", "Agronegócio"), ("BioGL", "BioGL e biometano")) if k in TEMAS])
+    secao(rot, "No campo e na energia renovável", lista(itens), "#agro", "Ver Agronegócio")
 
 tres = [limpa(t) for t in (BOL.get("tres") or []) if semtel(t)][:3]
 if tres:
@@ -157,12 +183,12 @@ if resto:
     parts.append(row(lab("Notícias") + ttl("Também no radar"), "34px 36px 8px"))
     parts.append(row(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">{cards}</table>', "6px 36px 0"))
 
-if CDP:
+if CDP and quer("Condomínios", "Preços e reajustes"):
     itens = [li(E(c.get("e", "")), E(curto(c.get("m", ""), 200)), nodate(E((c.get("t", "") + " · " + c.get("v", "")).strip(" ·")))) for c in CDP]
     secao("Condomínios", "Reajustes que chegam aos prédios", lista(itens), "#condominios", "Ver Condomínios")
 
 pr = [x for x in (PRC.get("pracas") or []) if isinstance(x, dict) and x.get("m3")]
-if pr:
+if pr and quer("Condomínios", "Preços e reajustes"):
     pr = sorted(pr, key=lambda x: -x["m3"])[:5]
     itens = [li(E(x["p"]), E(x.get("c", "")), "", "R$ " + f'{x["m3"] * 1.25:.2f}'.replace(".", ",") + "/kg") for x in pr]
     med = PRC.get("MED")
@@ -170,7 +196,7 @@ if pr:
     secao("Preço Condomínio", "GLP a granel × gás natural", intro + lista(itens), "#precocond", "Ver o estudo de preço")
 
 red = [t for t in RED if semtel(t)][:3]
-if red:
+if red and quer("Redes sociais"):
     TOM = {"neg": ("Negativo", "#D33100"), "pos": ("Positivo", "#2E7D5B"), "mix": ("Dividido", "#8a5d00")}
     itens = [li(E(t.get("t", "")), E(curto(t.get("txt", ""), 200)), chip(*TOM.get(t.get("tom"), ("", "#7A7A7A"))) + f' &nbsp;{E(" · ".join(t.get("onde") or []))}') for t in red]
     secao("Redes sociais · Residencial", "O que síndicos e moradores estão falando", lista(itens), "#redes", "Ver Redes sociais")
@@ -181,22 +207,22 @@ for co in (CGD.get("CO") or []):
         if semtel(it) and len(inov) < 4:
             fonte = (it.get("src") or [["fonte", RADAR + "#congeneres"]])[0]
             inov.append(li(E(co.get("n", "")), E(curto(it.get("t", ""), 190)), f'<a href="{E(fonte[1])}" style="color:#FF5A1F;font-weight:700;text-decoration:none">{E(fonte[0])}</a>'))
-if inov:
+if inov and quer("Concorrentes e inovação"):
     secao("Inovação", "O que os concorrentes estão inovando", lista(inov), "#congeneres", "Ver Inovação")
 
 utn = [n for n in UTN if isinstance(n, list) and len(n) >= 8 and semtel(n)][:3]
-if utn:
+if utn and quer("Concorrentes e inovação"):
     itens = [li(E(n[3]), E(curto(n[5], 200)), f'{E(n[2])} · {nodate(E(n[0]))} · <a href="{E(n[7])}" style="color:#FF5A1F;font-weight:700;text-decoration:none">{E(n[6])}</a>') for n in utn]
     secao("Utilities", "Inovação e NPS nas concessionárias", lista(itens), "#utilities", "Ver Utilities")
 
 pdt = [t for t in PDT if isinstance(t, list) and len(t) >= 9 and t[4] in ("up", "dn") and semtel(t)][:4]
-if pdt:
+if pdt and quer("Concorrentes e inovação", "Market share e vendas"):
     SETA = {"up": ("▲ Sobe", "#D33100"), "dn": ("▼ Cai", "#2E7D5B")}
     itens = [li(E(t[0]), limpa(t[3]), E(t[2]), f'<span style="color:{SETA[t[4]][1]};font-size:13px">{SETA[t[4]][0]}</span>') for t in pdt]
     secao("PDD", "Inadimplência nas utilities de energia e gás", lista(itens), "#pdd", "Ver PDD")
 
 
-if lic:
+if lic and quer("Licitações e editais"):
     linhas = ""
     for l in lic:
         d = dt.date.fromisoformat(l["d"])
@@ -206,7 +232,7 @@ if lic:
     parts.append(row(lab("Licitações") + ttl("Editais de GLP abrindo nos próximos dias"), "36px 36px 8px"))
     parts.append(row(f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">{linhas}</table>', "6px 36px 0"))
 
-if ra:
+if ra and quer("Reputação (Reclame Aqui)"):
     linhas = ""
     for r in ra[:5]:
         me = r.get("me")
@@ -219,7 +245,7 @@ if ra:
 
 parts.append(f'<tr><td align="center" style="padding:38px 36px 10px"><table role="presentation" cellpadding="0" cellspacing="0" align="center"><tr><td bgcolor="#141414" align="center" style="background-color:#141414;border-radius:40px;padding:16px 32px"><a href="{RADAR}" style="color:#ffffff;font-size:16px;font-weight:800;text-decoration:none">Abrir o Radar completo &nbsp;→</a></td></tr></table>'
              f'<div style="font-size:13px;color:#6b6b6b;padding-top:12px">Preços, market share, notícias por estado, licitações, reputação, condomínios, preço condomínio, redes sociais, inovação, utilities e PDD.</div></td></tr>')
-parts.append(f'<tr><td style="padding:24px 36px 30px"><div style="border-top:1px solid #EEE9E2;padding-top:18px;font-size:11.5px;line-height:1.6;color:#8a8a8a"><b style="color:#141414">Radar do Mercado · Boletim diário</b> · {E(HOJE.strftime("%d/%m/%Y"))}<br>Dados públicos de ANP, Sindigás, Abegás, agências reguladoras, Reclame Aqui, portais de licitação e imprensa, com a fonte de cada item. Uso interno Supergasbras. <a href="{ASSINAR}" style="color:#D33100;font-weight:700;text-decoration:none">Indique a newsletter a um colega →</a></div></td></tr>')
+parts.append(f'<tr><td style="padding:24px 36px 30px"><div style="border-top:1px solid #EEE9E2;padding-top:18px;font-size:11.5px;line-height:1.6;color:#8a8a8a"><b style="color:#141414">Radar do Mercado · Boletim diário</b> · {E(HOJE.strftime("%d/%m/%Y"))}<br>Dados públicos de ANP, Sindigás, Abegás, agências reguladoras, Reclame Aqui, portais de licitação e imprensa, com a fonte de cada item. Uso interno Supergasbras. {"Você recebe esta edição porque se inscreveu no Boletim do Radar. Para sair, responda este e-mail com a palavra cancelar. " if (NOME or TEMAS) else ""}<a href="{ASSINAR}" style="color:#D33100;font-weight:700;text-decoration:none">Indique a newsletter a um colega →</a></div></td></tr>')
 
 preheader = E(manchete["t"] if manchete else "Boletim diário do Radar do Mercado")
 doc = f'''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><meta name="format-detection" content="telephone=no,date=no,address=no,email=no"><title>Radar do Mercado · Boletim diário</title>
