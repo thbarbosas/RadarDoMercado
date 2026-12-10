@@ -1,17 +1,17 @@
-# Graph Report - radardomercado  (2026-12-08)
+# Graph Report - RadarDoMercado  (2026-12-10)
 
 ## Corpus Check
-- 7 files · ~67,236 words
+- 7 files · ~73,716 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2 file(s) not represented in the graph (top: (none) 2)
 
 ## Summary
-- 89 nodes · 106 edges · 9 communities (6 shown, 3 thin omitted)
+- 91 nodes · 107 edges · 8 communities (6 shown, 2 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `89a2821f`
+- Built from commit: `83494866`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -31,11 +31,11 @@
 3. `permissions` - 4 edges
 4. `deploy` - 4 edges
 5. `extrair()` - 4 edges
-6. `ler()` - 4 edges
-7. `on` - 3 edges
-8. `push` - 3 edges
-9. `concurrency` - 3 edges
-10. `graph` - 3 edges
+6. `on` - 3 edges
+7. `push` - 3 edges
+8. `concurrency` - 3 edges
+9. `graph` - 3 edges
+10. `on` - 3 edges
 
 ## Surprising Connections (you probably didn't know these)
 - None detected - all connections are within the same source files.
@@ -43,10 +43,10 @@
 ## Import Cycles
 - None detected.
 
-## Communities (9 total, 3 thin omitted)
+## Communities (8 total, 2 thin omitted)
 
 ### Community 0 - "newsletter_diaria.py"
-Cohesion: 0.15
+Cohesion: 0.13
 Nodes (6): extrair(), extrair(), lab(), ler(), secao(), ttl()
 
 ### Community 1 - "pages.yml"
@@ -58,7 +58,7 @@ Cohesion: 0.15
 Nodes (13): environment, runs-on, steps, name, url, jobs, deploy, id (+5 more)
 
 ### Community 3 - "newsletter_condominios.py"
-Cohesion: 0.19
+Cohesion: 0.13
 Nodes (5): curto(), iso(), nodate(), curto(), nodate()
 
 ### Community 5 - "graphify.yml"
@@ -70,10 +70,14 @@ Cohesion: 0.22
 Nodes (9): runs-on, steps, jobs, graph, name, run, uses, with (+1 more)
 
 ## Knowledge Gaps
-- **3 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `jobs` connect `steps` to `pages.yml`?**
-  _High betweenness centrality (0.041) - this node is a cross-community bridge._
+  _High betweenness centrality (0.039) - this node is a cross-community bridge._
+- **Should `newsletter_diaria.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.12857142857142856 - nodes in this community are weakly interconnected._
+- **Should `newsletter_condominios.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.13450292397660818 - nodes in this community are weakly interconnected._
