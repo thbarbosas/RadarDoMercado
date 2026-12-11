@@ -61,8 +61,7 @@ def http_json(url):
 _pw = None
 
 
-def browser_json(url):
-    """Faz a chamada de dentro de um Chromium headless aberto no site do Reclame Aqui."""
+def _abrir():
     global _pw
     if _pw is None:
         from playwright.sync_api import sync_playwright
@@ -72,13 +71,41 @@ def browser_json(url):
         pg = ctx.new_page()
         pg.goto(SITE + "/empresa/supergasbras/", wait_until="domcontentloaded", timeout=90000)
         pg.wait_for_timeout(6000)
-        _pw = (p, b, pg)
-    pg = _pw[2]
-    r = pg.evaluate("""async (u) => { const r = await fetch(u, {headers:{accept:'application/json'}});
-                       return [r.status, await r.text()]; }""", url)
-    if r[0] != 200:
-        raise Bloqueado(f"navegador: HTTP {r[0]} em {url}")
-    return json.loads(r[1])
+        _pw = (p, b, pg, ctx)
+    return _pw
+
+
+def browser_json(url):
+    """Abre a URL da API numa aba do Chromium headless (cookies do site, sem CORS)."""
+    pg = _abrir()[3].new_page()
+    try:
+        r = pg.goto(url, wait_until="domcontentloaded", timeout=60000)
+        txt = pg.inner_text("body") if r else ""
+        if not r or r.status != 200:
+            raise Bloqueado(f"navegador: HTTP {r.status if r else '?'} em {url}")
+        return json.loads(txt)
+    finally:
+        pg.close()
+
+
+def chamadas_do_site(sn, extra=""):
+    """Abre a lista de reclamações da empresa e devolve as respostas JSON que o próprio site carregou."""
+    ctx = _abrir()[3]
+    pg, vistas = ctx.new_page(), []
+
+    def resp(r):
+        if "reclameaqui" in r.url and ("search" in r.url or "complain" in r.url.lower()):
+            try:
+                vistas.append((r.url, r.json()))
+            except Exception:  # noqa
+                vistas.append((r.url, None))
+    pg.on("response", resp)
+    try:
+        pg.goto(f"{SITE}/empresa/{sn}/lista-reclamacoes/{extra}", wait_until="domcontentloaded", timeout=90000)
+        pg.wait_for_timeout(8000)
+    finally:
+        pg.close()
+    return vistas
 
 
 def get(url):
@@ -116,6 +143,24 @@ def achar(o, *nomes):
     return None
 
 
+def indices(x):
+    """'{finalScore=7.8, totalComplains=588, ...}' -> dict com números."""
+    if isinstance(x, dict):
+        return x
+    d = {}
+    for par in str(x or "").strip("{}").split(", "):
+        if "=" in par:
+            k, v = par.split("=", 1)
+            try:
+                v = float(v) if "." in v else int(v)
+            except ValueError:
+                pass
+            d[k] = v
+    if isinstance(d.get("averageAnswerTime"), (int, float)):
+        t = int(d["averageAnswerTime"]); d["tempo_resposta"] = f"{t // 86400}d {t % 86400 // 3600}h"
+    return d
+
+
 def lista_reclamacoes(j):
     for caminho in (("complainResult", "complains", "data"), ("complains", "data"), ("data",)):
         x = j
@@ -130,24 +175,34 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     empresas, recentes = {}, {}
     rows = tempfile.NamedTemporaryFile("w", suffix=".jsonl", delete=False, encoding="utf-8")
-    exemplo_chaves = None
+    exemplo_chaves, diag, modo_lista = None, [], "api"
     for sn, rot in PERFIS:
         try:
             co = get(API_CO.format(sn=sn))
         except Exception as e:  # noqa
             erros.append(f"{sn}: empresa: {e}")
             continue
-        cid = achar(co, "id", "companyId")
-        empresas[sn] = {"rotulo": rot, "id": cid, "url": f"{SITE}/empresa/{sn}/", "dados": co}
+        cid = co.get("id") or achar(co, "companyId")
+        empresas[sn] = {"rotulo": rot, "id": cid, "nome_no_site": co.get("companyName"),
+                        "url": f"{SITE}/empresa/{sn}/", "seis_meses": indices(co.get("companyIndex6Months")),
+                        "outros_periodos": [indices(x) for x in (co.get("companyIndexes") or [])]}
         recentes[sn] = []
         for tab, st in (("all", ""), ("evaluated", "&status=EVALUATED")):
             for off in (0, 50):
-                try:
-                    j = get(API_Q.format(size=50, off=off, cid=cid, st=st))
-                except Exception as e:  # noqa
-                    erros.append(f"{sn}: reclamações {tab} {off}: {e}")
-                    break
-                itens = lista_reclamacoes(j)
+                itens = None
+                if modo_lista == "api":
+                    try:
+                        itens = lista_reclamacoes(get(API_Q.format(size=50, off=off, cid=cid, st=st)))
+                    except Exception as e:  # noqa
+                        erros.append(f"{sn}: reclamações {tab} {off} pela API: {str(e)[:160]}")
+                if itens is None:
+                    if off:
+                        break
+                    itens = []
+                    for u, j in chamadas_do_site(sn, "?status=EVALUATED" if st else ""):
+                        diag.append(u)
+                        if j:
+                            itens += lista_reclamacoes(j)
                 if itens and exemplo_chaves is None:
                     exemplo_chaves = sorted(itens[0].keys())
                 for c in itens:
@@ -197,7 +252,8 @@ def main():
     grava("status.json", json.dumps({
         "coletado_em": agora.strftime("%Y-%m-%d %H:%M (Brasília)"), "metodo": metodo,
         "empresas_ok": len(empresas), "linhas_segmento": len(seg.stdout.splitlines()),
-        "erros": erros, "chaves_reclamacao": exemplo_chaves}, ensure_ascii=False, indent=1))
+        "erros": erros, "chaves_reclamacao": exemplo_chaves,
+        "chamadas_do_site": sorted(set(diag))[:40]}, ensure_ascii=False, indent=1))
     print(open(os.path.join(OUT, "status.json"), encoding="utf-8").read())
     if _pw:
         _pw[1].close(); _pw[0].stop()
