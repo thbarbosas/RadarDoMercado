@@ -86,26 +86,38 @@ def browser_json(url):
     return json.loads(r[1])
 
 
+def _listas(o, saida):
+    """Acha, em qualquer nível, listas de reclamações (dicts com title e status)."""
+    if isinstance(o, list):
+        if o and isinstance(o[0], dict) and "title" in o[0] and ("status" in o[0] or "solved" in o[0]):
+            saida.append(o)
+        else:
+            for v in o:
+                _listas(v, saida)
+    elif isinstance(o, dict):
+        for v in o.values():
+            _listas(v, saida)
+
+
 def chamadas_do_site(sn, extra=""):
-    """Abre a lista de reclamações da empresa e devolve as respostas JSON que o próprio site carregou."""
+    """Abre a lista de reclamações da empresa e lê as reclamações embutidas na página (__NEXT_DATA__)."""
     ctx = _abrir()[3]
     pg, vistas = ctx.new_page(), []
-
-    def resp(r):
-        if "reclameaqui" in r.url and ("search" in r.url or "complain" in r.url.lower()):
-            try:
-                vistas.append((r.url, r.json()))
-            except Exception:  # noqa
-                vistas.append((r.url, None))
-    pg.on("response", resp)
     try:
-        pg.goto(f"{SITE}/empresa/{sn}/lista-reclamacoes/{extra}", wait_until="domcontentloaded", timeout=90000)
-        pg.wait_for_timeout(8000)
-        for pagina in range(2, PAGINAS + 1):
+        for pagina in range(1, PAGINAS + 1):
             sep = "&" if extra else "?"
-            pg.goto(f"{SITE}/empresa/{sn}/lista-reclamacoes/{extra}{sep}pagina={pagina}",
-                    wait_until="domcontentloaded", timeout=90000)
-            pg.wait_for_timeout(5000)
+            url = f"{SITE}/empresa/{sn}/lista-reclamacoes/{extra}" + (f"{sep}pagina={pagina}" if pagina > 1 else "")
+            r = pg.goto(url, wait_until="domcontentloaded", timeout=90000)
+            pg.wait_for_timeout(2500)
+            nd = pg.evaluate("() => { const e = document.getElementById('__NEXT_DATA__'); return e ? e.textContent : null; }")
+            achadas = []
+            if nd:
+                _listas(json.loads(nd), achadas)
+            n = sum(len(x) for x in achadas)
+            vistas.append((f"{url} -> HTTP {r.status if r else '?'}, título '{pg.title()[:40]}', "
+                           f"next_data={'sim' if nd else 'não'}, reclamações={n}", achadas))
+            if not n:
+                break
     finally:
         pg.close()
     return vistas
@@ -202,10 +214,13 @@ def main():
                     if off:
                         break
                     itens = []
-                    for u, j in chamadas_do_site(sn, "?status=EVALUATED" if st else ""):
+                    vistos = set()
+                    for u, listas in chamadas_do_site(sn, "?status=EVALUATED" if st else ""):
                         diag.append(u)
-                        if j:
-                            itens += lista_reclamacoes(j)
+                        for lst in listas:
+                            for c in lst:
+                                if c.get("id") not in vistos:
+                                    vistos.add(c.get("id")); itens.append(c)
                 if itens and exemplo_chaves is None:
                     exemplo_chaves = sorted(itens[0].keys())
                 for c in itens:
@@ -256,7 +271,7 @@ def main():
         "coletado_em": agora.strftime("%Y-%m-%d %H:%M (Brasília)"), "metodo": metodo,
         "empresas_ok": len(empresas), "linhas_segmento": len(seg.stdout.splitlines()),
         "erros": erros, "chaves_reclamacao": exemplo_chaves,
-        "chamadas_do_site": sorted(set(diag))[:40]}, ensure_ascii=False, indent=1))
+        "paginas_lidas": diag[:200]}, ensure_ascii=False, indent=1))
     print(open(os.path.join(OUT, "status.json"), encoding="utf-8").read())
     if _pw:
         _pw[1].close(); _pw[0].stop()
