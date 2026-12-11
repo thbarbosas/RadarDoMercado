@@ -1,22 +1,22 @@
 {
- "coletado_em": "2026-12-11 09:16 (Brasília)",
+ "coletado_em": "2026-12-11 09:28 (Brasília)",
  "metodo": "navegador",
- "empresas_ok": 7,
+ "empresas_ok": 8,
  "linhas_segmento": 0,
  "erros": [
   "HTTP 403 em https://iosite.reclameaqui.com.br/raichu-io-site-v1/company/shortname/supergasbras (passando para o navegador)",
-  "nacional-gas-butano-distribuidora: empresa: navegador: HTTP 0 em https://iosite.reclameaqui.com.br/raichu-io-site-v1/company/shortname/nacional-gas-butano-distribuidora TypeError: Failed to fetch"
+  "ultragaz: empresa: navegador: HTTP 0 em https://iosite.reclameaqui.com.br/raichu-io-site-v1/company/shortname/ultragaz TypeError: Failed to fetch"
  ],
  "chaves_reclamacao": null,
  "paginas_lidas": [
   "https://www.reclameaqui.com.br/empresa/supergasbras/lista-reclamacoes/ -> HTTP 403, título 'Um momento…', next_data=não, reclamações=0",
   "https://www.reclameaqui.com.br/empresa/supergasbras/lista-reclamacoes/?status=EVALUATED -> HTTP 403, título 'Um momento…', next_data=não, reclamações=0",
-  "https://www.reclameaqui.com.br/empresa/ultragaz/lista-reclamacoes/ -> HTTP 403, título 'Um momento…', next_data=não, reclamações=0",
-  "https://www.reclameaqui.com.br/empresa/ultragaz/lista-reclamacoes/?status=EVALUATED -> HTTP 403, título 'Um momento…', next_data=não, reclamações=0",
   "https://www.reclameaqui.com.br/empresa/consigaz-distribuidora-de-gas/lista-reclamacoes/ -> HTTP 403, título 'Um momento…', next_data=não, reclamações=0",
   "https://www.reclameaqui.com.br/empresa/consigaz-distribuidora-de-gas/lista-reclamacoes/?status=EVALUATED -> HTTP 403, título 'Um momento…', next_data=não, reclamações=0",
   "https://www.reclameaqui.com.br/empresa/copa-energia/lista-reclamacoes/ -> HTTP 403, título 'Um momento…', next_data=não, reclamações=0",
   "https://www.reclameaqui.com.br/empresa/copa-energia/lista-reclamacoes/?status=EVALUATED -> HTTP 403, título 'Um momento…', next_data=não, reclamações=0",
+  "https://www.reclameaqui.com.br/empresa/nacional-gas-butano-distribuidora/lista-reclamacoes/ -> HTTP 403, título 'Um momento…', next_data=não, reclamações=0",
+  "https://www.reclameaqui.com.br/empresa/nacional-gas-butano-distribuidora/lista-reclamacoes/?status=EVALUATED -> HTTP 403, título 'Um momento…', next_data=não, reclamações=0",
   "https://www.reclameaqui.com.br/empresa/comgas/lista-reclamacoes/ -> HTTP 403, título 'Um momento…', next_data=não, reclamações=0",
   "https://www.reclameaqui.com.br/empresa/comgas/lista-reclamacoes/?status=EVALUATED -> HTTP 403, título 'Um momento…', next_data=não, reclamações=0",
   "https://www.reclameaqui.com.br/empresa/ceg-gas-natural-fenosa/lista-reclamacoes/ -> HTTP 403, título 'Um momento…', next_data=não, reclamações=0",
