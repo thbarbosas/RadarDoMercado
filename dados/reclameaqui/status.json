@@ -1,26 +1,19 @@
 {
- "coletado_em": "2026-12-11 08:48 (Brasília)",
+ "coletado_em": "2026-12-11 08:57 (Brasília)",
  "metodo": "navegador",
- "empresas_ok": 8,
+ "empresas_ok": 0,
  "linhas_segmento": 0,
  "erros": [
   "HTTP 403 em https://iosite.reclameaqui.com.br/raichu-io-site-v1/company/shortname/supergasbras (passando para o navegador)",
-  "supergasbras: reclamações all 0: Page.evaluate: TypeError: Failed to fetch\n    at eval (eval at evaluate (:377:30), <anonymous>:1:32)\n    at UtilityScript.evaluate (<anonymous>:384:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
-  "supergasbras: reclamações evaluated 0: Page.evaluate: TypeError: Failed to fetch\n    at eval (eval at evaluate (:377:30), <anonymous>:1:32)\n    at UtilityScript.evaluate (<anonymous>:384:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
-  "ultragaz: reclamações all 0: Page.evaluate: TypeError: Failed to fetch\n    at eval (eval at evaluate (:377:30), <anonymous>:1:32)\n    at UtilityScript.evaluate (<anonymous>:384:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
-  "ultragaz: reclamações evaluated 0: Page.evaluate: TypeError: Failed to fetch\n    at eval (eval at evaluate (:377:30), <anonymous>:1:32)\n    at UtilityScript.evaluate (<anonymous>:384:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
-  "consigaz-distribuidora-de-gas: reclamações all 0: Page.evaluate: TypeError: Failed to fetch\n    at eval (eval at evaluate (:377:30), <anonymous>:1:32)\n    at UtilityScript.evaluate (<anonymous>:384:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
-  "consigaz-distribuidora-de-gas: reclamações evaluated 0: Page.evaluate: TypeError: Failed to fetch\n    at eval (eval at evaluate (:377:30), <anonymous>:1:32)\n    at UtilityScript.evaluate (<anonymous>:384:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
-  "copa-energia: reclamações all 0: Page.evaluate: TypeError: Failed to fetch\n    at eval (eval at evaluate (:377:30), <anonymous>:1:32)\n    at UtilityScript.evaluate (<anonymous>:384:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
-  "copa-energia: reclamações evaluated 0: Page.evaluate: TypeError: Failed to fetch\n    at eval (eval at evaluate (:377:30), <anonymous>:1:32)\n    at UtilityScript.evaluate (<anonymous>:384:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
-  "nacional-gas-butano-distribuidora: reclamações all 0: Page.evaluate: TypeError: Failed to fetch\n    at eval (eval at evaluate (:377:30), <anonymous>:1:32)\n    at UtilityScript.evaluate (<anonymous>:384:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
-  "nacional-gas-butano-distribuidora: reclamações evaluated 0: Page.evaluate: TypeError: Failed to fetch\n    at eval (eval at evaluate (:377:30), <anonymous>:1:32)\n    at UtilityScript.evaluate (<anonymous>:384:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
-  "comgas: reclamações all 0: Page.evaluate: TypeError: Failed to fetch\n    at eval (eval at evaluate (:377:30), <anonymous>:1:32)\n    at UtilityScript.evaluate (<anonymous>:384:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
-  "comgas: reclamações evaluated 0: Page.evaluate: TypeError: Failed to fetch\n    at eval (eval at evaluate (:377:30), <anonymous>:1:32)\n    at UtilityScript.evaluate (<anonymous>:384:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
-  "ceg-gas-natural-fenosa: reclamações all 0: Page.evaluate: TypeError: Failed to fetch\n    at eval (eval at evaluate (:377:30), <anonymous>:1:32)\n    at UtilityScript.evaluate (<anonymous>:384:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
-  "ceg-gas-natural-fenosa: reclamações evaluated 0: Page.evaluate: TypeError: Failed to fetch\n    at eval (eval at evaluate (:377:30), <anonymous>:1:32)\n    at UtilityScript.evaluate (<anonymous>:384:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
-  "compagas-companhia-paranaense-de-gas: reclamações all 0: Page.evaluate: TypeError: Failed to fetch\n    at eval (eval at evaluate (:377:30), <anonymous>:1:32)\n    at UtilityScript.evaluate (<anonymous>:384:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)",
-  "compagas-companhia-paranaense-de-gas: reclamações evaluated 0: Page.evaluate: TypeError: Failed to fetch\n    at eval (eval at evaluate (:377:30), <anonymous>:1:32)\n    at UtilityScript.evaluate (<anonymous>:384:18)\n    at UtilityScript.<anonymous> (<anonymous>:1:47)"
+  "supergasbras: empresa: navegador: HTTP 403 em https://iosite.reclameaqui.com.br/raichu-io-site-v1/company/shortname/supergasbras",
+  "ultragaz: empresa: navegador: HTTP 403 em https://iosite.reclameaqui.com.br/raichu-io-site-v1/company/shortname/ultragaz",
+  "consigaz-distribuidora-de-gas: empresa: navegador: HTTP 403 em https://iosite.reclameaqui.com.br/raichu-io-site-v1/company/shortname/consigaz-distribuidora-de-gas",
+  "copa-energia: empresa: navegador: HTTP 403 em https://iosite.reclameaqui.com.br/raichu-io-site-v1/company/shortname/copa-energia",
+  "nacional-gas-butano-distribuidora: empresa: navegador: HTTP 403 em https://iosite.reclameaqui.com.br/raichu-io-site-v1/company/shortname/nacional-gas-butano-distribuidora",
+  "comgas: empresa: navegador: HTTP 403 em https://iosite.reclameaqui.com.br/raichu-io-site-v1/company/shortname/comgas",
+  "ceg-gas-natural-fenosa: empresa: navegador: HTTP 403 em https://iosite.reclameaqui.com.br/raichu-io-site-v1/company/shortname/ceg-gas-natural-fenosa",
+  "compagas-companhia-paranaense-de-gas: empresa: navegador: HTTP 403 em https://iosite.reclameaqui.com.br/raichu-io-site-v1/company/shortname/compagas-companhia-paranaense-de-gas"
  ],
- "chaves_reclamacao": null
+ "chaves_reclamacao": null,
+ "chamadas_do_site": []
 }
