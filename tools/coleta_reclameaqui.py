@@ -34,6 +34,7 @@ API_Q = ("https://iosearch.reclameaqui.com.br/raichu-io-site-search-v1/query/com
          "{size}/{off}?company={cid}{st}")
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
+PAGINAS = 10  # 10 reclamações por página do site
 OUT = sys.argv[1] if len(sys.argv) > 1 else "dados/reclameaqui"
 AQUI = os.path.dirname(os.path.abspath(__file__))
 erros, metodo = [], "http"
@@ -76,16 +77,13 @@ def _abrir():
 
 
 def browser_json(url):
-    """Abre a URL da API numa aba do Chromium headless (cookies do site, sem CORS)."""
-    pg = _abrir()[3].new_page()
-    try:
-        r = pg.goto(url, wait_until="domcontentloaded", timeout=60000)
-        txt = pg.inner_text("body") if r else ""
-        if not r or r.status != 200:
-            raise Bloqueado(f"navegador: HTTP {r.status if r else '?'} em {url}")
-        return json.loads(txt)
-    finally:
-        pg.close()
+    """Faz a chamada de dentro da página do Reclame Aqui (como o próprio site faz)."""
+    pg = _abrir()[2]
+    r = pg.evaluate("""async (u) => { try { const r = await fetch(u);
+                       return [r.status, await r.text()]; } catch (e) { return [0, String(e)]; } }""", url)
+    if r[0] != 200:
+        raise Bloqueado(f"navegador: HTTP {r[0]} em {url} {r[1][:80] if not r[0] else ''}")
+    return json.loads(r[1])
 
 
 def chamadas_do_site(sn, extra=""):
@@ -103,6 +101,11 @@ def chamadas_do_site(sn, extra=""):
     try:
         pg.goto(f"{SITE}/empresa/{sn}/lista-reclamacoes/{extra}", wait_until="domcontentloaded", timeout=90000)
         pg.wait_for_timeout(8000)
+        for pagina in range(2, PAGINAS + 1):
+            sep = "&" if extra else "?"
+            pg.goto(f"{SITE}/empresa/{sn}/lista-reclamacoes/{extra}{sep}pagina={pagina}",
+                    wait_until="domcontentloaded", timeout=90000)
+            pg.wait_for_timeout(5000)
     finally:
         pg.close()
     return vistas
@@ -175,7 +178,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     empresas, recentes = {}, {}
     rows = tempfile.NamedTemporaryFile("w", suffix=".jsonl", delete=False, encoding="utf-8")
-    exemplo_chaves, diag, modo_lista = None, [], "api"
+    exemplo_chaves, diag, modo_lista = None, [], "site"
     for sn, rot in PERFIS:
         try:
             co = get(API_CO.format(sn=sn))
