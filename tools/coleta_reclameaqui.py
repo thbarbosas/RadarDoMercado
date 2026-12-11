@@ -71,7 +71,10 @@ def _abrir():
         ctx = b.new_context(user_agent=UA, locale="pt-BR")
         pg = ctx.new_page()
         pg.goto(SITE + "/empresa/supergasbras/", wait_until="domcontentloaded", timeout=90000)
-        pg.wait_for_timeout(6000)
+        for _ in range(15):
+            pg.wait_for_timeout(2000)
+            if "momento" not in pg.title().lower():
+                break
         _pw = (p, b, pg, ctx)
     return _pw
 
@@ -108,13 +111,21 @@ def chamadas_do_site(sn, extra=""):
             sep = "&" if extra else "?"
             url = f"{SITE}/empresa/{sn}/lista-reclamacoes/{extra}" + (f"{sep}pagina={pagina}" if pagina > 1 else "")
             r = pg.goto(url, wait_until="domcontentloaded", timeout=90000)
-            pg.wait_for_timeout(2500)
+            st = r.status if r else 0
+            for _ in range(15):  # espera a verificação "Um momento…" terminar
+                pg.wait_for_timeout(2000)
+                if "momento" not in pg.title().lower() and "moment" not in pg.title().lower():
+                    break
+            try:
+                pg.wait_for_load_state("networkidle", timeout=15000)
+            except Exception:  # noqa
+                pass
             nd = pg.evaluate("() => { const e = document.getElementById('__NEXT_DATA__'); return e ? e.textContent : null; }")
             achadas = []
             if nd:
                 _listas(json.loads(nd), achadas)
             n = sum(len(x) for x in achadas)
-            vistas.append((f"{url} -> HTTP {r.status if r else '?'}, título '{pg.title()[:40]}', "
+            vistas.append((f"{url} -> HTTP {st}, título '{pg.title()[:40]}', "
                            f"next_data={'sim' if nd else 'não'}, reclamações={n}", achadas))
             if not n:
                 break
@@ -261,6 +272,13 @@ def main():
         with open(os.path.join(OUT, nome), "w", encoding="utf-8") as f:
             f.write(conteudo)
 
+    try:
+        antigas = json.load(open(os.path.join(OUT, "empresas.json"), encoding="utf-8"))
+        for k, v in antigas.items():
+            if k not in empresas and "seis_meses" in v:
+                v["obs"] = "dado da coleta anterior"; empresas[k] = v
+    except Exception:  # noqa
+        pass
     if empresas:
         grava("empresas.json", json.dumps(empresas, ensure_ascii=False, indent=1))
         grava("recentes.json", json.dumps(recentes, ensure_ascii=False, indent=1))
