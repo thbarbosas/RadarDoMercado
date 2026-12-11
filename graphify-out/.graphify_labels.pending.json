@@ -3,8 +3,11 @@
   "1": "pages.yml",
   "2": "steps",
   "3": "newsletter_condominios.py",
+  "4": "coleta_reclameaqui.py",
   "5": "graphify.yml",
   "6": "README.md",
   "7": "ra_segmentos_ws.sh",
-  "8": "steps"
+  "8": "steps",
+  "9": "coleta-reclameaqui.yml",
+  "10": "steps"
 }
