@@ -1,17 +1,17 @@
 # Graph Report - RadarDoMercado  (2026-12-11)
 
 ## Corpus Check
-- 9 files · ~77,845 words
+- 12 files · ~92,472 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2 file(s) not represented in the graph (top: (none) 2)
 
 ## Summary
-- 132 nodes · 161 edges · 11 communities (9 shown, 2 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 1 edges (avg confidence: 0.5)
+- 138 nodes · 171 edges · 11 communities (9 shown, 2 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 2 edges (avg confidence: 0.68)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `2d6ee314`
+- Built from commit: `2e88d3e0`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -29,16 +29,16 @@
 - steps
 
 ## God Nodes (most connected - your core abstractions)
-1. `steps` - 6 edges
-2. `steps` - 5 edges
+1. `main()` - 7 edges
+2. `steps` - 6 edges
 3. `steps` - 5 edges
-4. `achar()` - 5 edges
-5. `main()` - 5 edges
-6. `on` - 4 edges
-7. `coletar` - 4 edges
-8. `permissions` - 4 edges
-9. `deploy` - 4 edges
-10. `Bloqueado` - 4 edges
+4. `steps` - 5 edges
+5. `browser_json()` - 5 edges
+6. `chamadas_do_site()` - 5 edges
+7. `achar()` - 5 edges
+8. `on` - 4 edges
+9. `coletar` - 4 edges
+10. `permissions` - 4 edges
 
 ## Surprising Connections (you probably didn't know these)
 - None detected - all connections are within the same source files.
@@ -65,8 +65,8 @@ Cohesion: 0.13
 Nodes (5): curto(), iso(), nodate(), curto(), nodate()
 
 ### Community 4 - "coleta_reclameaqui.py"
-Cohesion: 0.16
-Nodes (7): achar(), Bloqueado, browser_json(), get(), http_json(), lista_reclamacoes(), main()
+Cohesion: 0.12
+Nodes (10): _abrir(), achar(), Bloqueado, browser_json(), chamadas_do_site(), get(), http_json(), indices() (+2 more)
 
 ### Community 5 - "graphify.yml"
 Cohesion: 0.17
@@ -91,10 +91,12 @@ Nodes (10): runs-on, steps, timeout-minutes, jobs, coletar, name, run, uses (+2 
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `jobs` connect `steps` to `coleta-reclameaqui.yml`?**
-  _High betweenness centrality (0.075) - this node is a cross-community bridge._
+  _High betweenness centrality (0.074) - this node is a cross-community bridge._
 - **Should `newsletter_diaria.py` be split into smaller, more focused modules?**
   _Cohesion score 0.1368421052631579 - nodes in this community are weakly interconnected._
 - **Should `newsletter_condominios.py` be split into smaller, more focused modules?**
   _Cohesion score 0.13450292397660818 - nodes in this community are weakly interconnected._
+- **Should `coleta_reclameaqui.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.12318840579710146 - nodes in this community are weakly interconnected._
 - **Should `coleta-reclameaqui.yml` be split into smaller, more focused modules?**
   _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
