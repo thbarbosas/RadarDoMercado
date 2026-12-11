@@ -1,17 +1,17 @@
 # Graph Report - RadarDoMercado  (2026-12-11)
 
 ## Corpus Check
-- 12 files · ~92,217 words
+- 12 files · ~80,516 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2 file(s) not represented in the graph (top: (none) 2)
 
 ## Summary
-- 138 nodes · 171 edges · 11 communities (9 shown, 2 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 2 edges (avg confidence: 0.68)
+- 139 nodes · 174 edges · 11 communities (9 shown, 2 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 1 edges (avg confidence: 0.5)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `006fd57d`
+- Built from commit: `962df70c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -34,11 +34,11 @@
 3. `steps` - 5 edges
 4. `steps` - 5 edges
 5. `browser_json()` - 5 edges
-6. `chamadas_do_site()` - 5 edges
-7. `achar()` - 5 edges
-8. `on` - 4 edges
-9. `coletar` - 4 edges
-10. `permissions` - 4 edges
+6. `_listas()` - 5 edges
+7. `chamadas_do_site()` - 5 edges
+8. `achar()` - 5 edges
+9. `on` - 4 edges
+10. `coletar` - 4 edges
 
 ## Surprising Connections (you probably didn't know these)
 - None detected - all connections are within the same source files.
@@ -66,7 +66,7 @@ Nodes (5): curto(), iso(), nodate(), curto(), nodate()
 
 ### Community 4 - "coleta_reclameaqui.py"
 Cohesion: 0.12
-Nodes (10): _abrir(), achar(), Bloqueado, browser_json(), chamadas_do_site(), get(), http_json(), indices() (+2 more)
+Nodes (11): _abrir(), achar(), Bloqueado, browser_json(), chamadas_do_site(), get(), http_json(), indices() (+3 more)
 
 ### Community 5 - "graphify.yml"
 Cohesion: 0.17
@@ -97,6 +97,6 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `newsletter_condominios.py` be split into smaller, more focused modules?**
   _Cohesion score 0.13450292397660818 - nodes in this community are weakly interconnected._
 - **Should `coleta_reclameaqui.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.12318840579710146 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.12 - nodes in this community are weakly interconnected._
 - **Should `coleta-reclameaqui.yml` be split into smaller, more focused modules?**
   _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
