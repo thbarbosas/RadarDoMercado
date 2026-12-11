@@ -1,18 +1,10 @@
 {
- "coletado_em": "2026-12-11 08:57 (Brasília)",
+ "coletado_em": "2026-12-11 09:13 (Brasília)",
  "metodo": "navegador",
- "empresas_ok": 0,
+ "empresas_ok": 8,
  "linhas_segmento": 0,
  "erros": [
-  "HTTP 403 em https://iosite.reclameaqui.com.br/raichu-io-site-v1/company/shortname/supergasbras (passando para o navegador)",
-  "supergasbras: empresa: navegador: HTTP 403 em https://iosite.reclameaqui.com.br/raichu-io-site-v1/company/shortname/supergasbras",
-  "ultragaz: empresa: navegador: HTTP 403 em https://iosite.reclameaqui.com.br/raichu-io-site-v1/company/shortname/ultragaz",
-  "consigaz-distribuidora-de-gas: empresa: navegador: HTTP 403 em https://iosite.reclameaqui.com.br/raichu-io-site-v1/company/shortname/consigaz-distribuidora-de-gas",
-  "copa-energia: empresa: navegador: HTTP 403 em https://iosite.reclameaqui.com.br/raichu-io-site-v1/company/shortname/copa-energia",
-  "nacional-gas-butano-distribuidora: empresa: navegador: HTTP 403 em https://iosite.reclameaqui.com.br/raichu-io-site-v1/company/shortname/nacional-gas-butano-distribuidora",
-  "comgas: empresa: navegador: HTTP 403 em https://iosite.reclameaqui.com.br/raichu-io-site-v1/company/shortname/comgas",
-  "ceg-gas-natural-fenosa: empresa: navegador: HTTP 403 em https://iosite.reclameaqui.com.br/raichu-io-site-v1/company/shortname/ceg-gas-natural-fenosa",
-  "compagas-companhia-paranaense-de-gas: empresa: navegador: HTTP 403 em https://iosite.reclameaqui.com.br/raichu-io-site-v1/company/shortname/compagas-companhia-paranaense-de-gas"
+  "HTTP 403 em https://iosite.reclameaqui.com.br/raichu-io-site-v1/company/shortname/supergasbras (passando para o navegador)"
  ],
  "chaves_reclamacao": null,
  "chamadas_do_site": []
