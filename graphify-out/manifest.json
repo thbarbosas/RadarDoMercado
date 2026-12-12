@@ -1,152 +1,152 @@
 {
   ".github/workflows/pages.yml": {
-    "mtime": 1797072742.6542327,
-    "seen": 1797072751.1181834,
+    "mtime": 1797093658.3820121,
+    "seen": 1797093666.5682688,
     "ast_hash": "63b27f16b1941c2702a62f93fed6b437",
     "semantic_hash": ""
   },
   "tools/newsletter_condominios.py": {
-    "mtime": 1797072742.6600952,
-    "seen": 1797072751.118193,
+    "mtime": 1797093658.3892264,
+    "seen": 1797093666.5682824,
     "ast_hash": "03cdf2f06123a61e0e635544e8d4b2b3",
     "semantic_hash": ""
   },
   "tools/newsletter_diaria.py": {
-    "mtime": 1797072742.6600952,
-    "seen": 1797072751.1181943,
+    "mtime": 1797093658.3892264,
+    "seen": 1797093666.568285,
     "ast_hash": "ba5a4df42e62c78ff7be972d28c3ef77",
     "semantic_hash": ""
   },
   "tools/ra_segmentos.py": {
-    "mtime": 1797072742.6600952,
-    "seen": 1797072751.118196,
+    "mtime": 1797093658.3892264,
+    "seen": 1797093666.5682871,
     "ast_hash": "6aec9336ec5f547d515994dc80c0a9df",
     "semantic_hash": ""
   },
   "tools/ra_segmentos_ws.sh": {
-    "mtime": 1797072742.6600952,
-    "seen": 1797072751.1181972,
+    "mtime": 1797093658.3892264,
+    "seen": 1797093666.5682895,
     "ast_hash": "05d9fb1590518f7352c19fcb3f88b66c",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797072742.6542327,
-    "seen": 1797072751.1181989,
+    "mtime": 1797093658.3820121,
+    "seen": 1797093666.568292,
     "ast_hash": "2bdcc036f66c9b3d921dd06af37137ef",
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1797072742.657179,
-    "seen": 1797072751.1182,
-    "ast_hash": "bc251df340a404008847e4c548a40e6c",
+    "mtime": 1797093658.3861368,
+    "seen": 1797093666.568294,
+    "ast_hash": "d57e56c96db05c0820f077c546cd5e73",
     "semantic_hash": ""
   },
   "newsletter/2026-11-29.html": {
-    "mtime": 1797072742.657179,
-    "seen": 1797072751.1182015,
+    "mtime": 1797093658.3871367,
+    "seen": 1797093666.5682964,
     "ast_hash": "48b698b1030b74436e4023a7ad9c3835",
     "semantic_hash": ""
   },
   "newsletter/2026-12-02.html": {
-    "mtime": 1797072742.658674,
-    "seen": 1797072751.118203,
+    "mtime": 1797093658.3871367,
+    "seen": 1797093666.5682988,
     "ast_hash": "a963eb7901447ca24a6b415a6a5ece8e",
     "semantic_hash": ""
   },
   "newsletter/2026-12-03.html": {
-    "mtime": 1797072742.658674,
-    "seen": 1797072751.1182044,
+    "mtime": 1797093658.3871367,
+    "seen": 1797093666.5683007,
     "ast_hash": "1902f42121078072c2e38667dd4a6ab2",
     "semantic_hash": ""
   },
   "newsletter/2026-12-04.html": {
-    "mtime": 1797072742.658674,
-    "seen": 1797072751.1182058,
+    "mtime": 1797093658.3871367,
+    "seen": 1797093666.5683029,
     "ast_hash": "6701c925b8b82bb88beebebe19e10004",
     "semantic_hash": ""
   },
   "newsletter/2026-12-05.html": {
-    "mtime": 1797072742.658674,
-    "seen": 1797072751.1182072,
+    "mtime": 1797093658.3871367,
+    "seen": 1797093666.5683053,
     "ast_hash": "7b88eb6b32c0f07479264b63ce4bf68c",
     "semantic_hash": ""
   },
   "newsletter/2026-12-08.html": {
-    "mtime": 1797072742.658674,
-    "seen": 1797072751.1182084,
+    "mtime": 1797093658.3871367,
+    "seen": 1797093666.5683072,
     "ast_hash": "429f37ec343f4cb0cebd63960e84d62a",
     "semantic_hash": ""
   },
   "newsletter/condominios-2026-11-29.html": {
-    "mtime": 1797072742.659179,
-    "seen": 1797072751.1182165,
+    "mtime": 1797093658.3881369,
+    "seen": 1797093666.5683184,
     "ast_hash": "3be2c00a3b813eb41b9c20ae3a797746",
     "semantic_hash": ""
   },
   "tools/ra_segmentos_amostra.txt": {
-    "mtime": 1797072742.6600952,
-    "seen": 1797072751.1182182,
+    "mtime": 1797093658.3892264,
+    "seen": 1797093666.5683208,
     "ast_hash": "f5d8b966dc0b9c686cf03a95146ba9c9",
     "semantic_hash": ""
   },
   ".github/workflows/graphify.yml": {
-    "mtime": 1797072742.6542327,
-    "seen": 1797072751.1181803,
+    "mtime": 1797093658.3820121,
+    "seen": 1797093666.568264,
     "ast_hash": "42bc6131ffb75d78697ee60424befa2c",
     "semantic_hash": ""
   },
   "newsletter/2026-12-09.html": {
-    "mtime": 1797072742.658674,
-    "seen": 1797072751.11821,
+    "mtime": 1797093658.3881369,
+    "seen": 1797093666.5683095,
     "ast_hash": "61e556aeb342ab5405eeb6ba48d3980d",
     "semantic_hash": ""
   },
   "newsletter/2026-12-10.html": {
-    "mtime": 1797072742.658674,
-    "seen": 1797072751.1182113,
+    "mtime": 1797093658.3881369,
+    "seen": 1797093666.5683117,
     "ast_hash": "e9e19953b740f02c91ac26f2a55fdece",
     "semantic_hash": ""
   },
   "newsletter/2026-12-11.html": {
-    "mtime": 1797072742.658674,
-    "seen": 1797072751.118213,
+    "mtime": 1797093658.3881369,
+    "seen": 1797093666.568314,
     "ast_hash": "c7aa410ebca354fffa30601081056eff",
     "semantic_hash": ""
   },
   ".github/workflows/coleta-reclameaqui.yml": {
-    "mtime": 1797072742.6538165,
-    "seen": 1797072751.1181743,
+    "mtime": 1797093658.3816295,
+    "seen": 1797093666.5682554,
     "ast_hash": "b68b55d0bf9e942c20f12cfc931a1ae3",
     "semantic_hash": ""
   },
   "tools/coleta_reclameaqui.py": {
-    "mtime": 1797072742.659179,
-    "seen": 1797072751.118191,
+    "mtime": 1797093658.3881369,
+    "seen": 1797093666.56828,
     "ast_hash": "4136a3ab3c26bb1f208aefc0b656c4b5",
     "semantic_hash": ""
   },
   "dados/reclameaqui/empresas.json": {
-    "mtime": 1797072742.6543732,
-    "seen": 1797072751.118186,
+    "mtime": 1797093658.3821816,
+    "seen": 1797093666.568272,
     "ast_hash": "48f604d6b52dd1dd9534239241873ceb",
     "semantic_hash": ""
   },
   "dados/reclameaqui/recentes.json": {
-    "mtime": 1797072742.6545086,
-    "seen": 1797072751.1181877,
+    "mtime": 1797093658.382349,
+    "seen": 1797093666.568275,
     "ast_hash": "f41bcab997715310063b6382f20f7d0c",
     "semantic_hash": ""
   },
   "dados/reclameaqui/status.json": {
-    "mtime": 1797072742.6545086,
-    "seen": 1797072751.1181896,
+    "mtime": 1797093658.382349,
+    "seen": 1797093666.5682776,
     "ast_hash": "3277bdff3b86259f3d75d9719a455b2f",
     "semantic_hash": ""
   },
   "newsletter/2026-12-12.html": {
-    "mtime": 1797072742.658674,
-    "seen": 1797072751.1182146,
-    "ast_hash": "9821da0705216f810791011aaefdbbb2",
+    "mtime": 1797093658.3881369,
+    "seen": 1797093666.5683165,
+    "ast_hash": "711f44069f9d2fe71041e60bf72f69a3",
     "semantic_hash": ""
   }
 }
