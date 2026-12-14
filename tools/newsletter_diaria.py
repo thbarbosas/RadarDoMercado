@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Gera o Boletim diário do Radar do Mercado em HTML para e-mail.
 
-Uso: python3 tools/newsletter_diaria.py [index.html] [saida.html] [AAAA-MM-DD]
+Uso: python3 tools/newsletter_diaria.py [index.html] [saida.html] [AAAA-MM-DD] [--semanal]
 Lê os dados do index.html (NEWS, PRICE, RA, LIC_UF, Boletim DSI, Condomínios, Preço Condomínio,
 Redes sociais, Inovação, Utilities e PDD) e escreve um HTML com
 estilos inline e bgcolor em cada bloco colorido (compatível com Outlook e Mail do iPhone).
 Mesmo visual da edição Condomínios aprovada pelo Thiago. Nunca falar de telemetria.
 """
 import json, re, subprocess, sys, html, datetime as dt
+
+SEMANAL = "--semanal" in sys.argv  # versão semanal por e-mail (Boletim DSI semanal)
+sys.argv = [a for a in sys.argv if a != "--semanal"]
 
 SRC = sys.argv[1] if len(sys.argv) > 1 else "index.html"
 OUT = sys.argv[2] if len(sys.argv) > 2 else "/tmp/newsletter_diaria.html"
@@ -257,6 +260,12 @@ doc = f'''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta na
 {"".join(parts)}
 </table></td></tr></table></body></html>'''
 assert "telemetr" not in doc.lower()
+if SEMANAL:
+    doc = doc.replace("Boletim diário", "Boletim semanal")
 open(OUT, "w").write(doc)
 print(OUT, len(doc), "manchete:", manchete["t"] if manchete else "-")
-print("ASSUNTO:", f'Radar do Mercado · {HOJE.strftime("%d/%m")} · ' + (manchete["t"] if manchete else "Boletim diário"))
+if SEMANAL:
+    ini = HOJE - dt.timedelta(days=6)
+    print("ASSUNTO:", f'Boletim DSI semanal · semana de {ini.strftime("%d/%m")} a {HOJE.strftime("%d/%m")} · ' + (manchete["t"] if manchete else "Radar do Mercado"))
+else:
+    print("ASSUNTO:", f'Radar do Mercado · {HOJE.strftime("%d/%m")} · ' + (manchete["t"] if manchete else "Boletim diário"))
