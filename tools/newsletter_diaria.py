@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gera o Boletim diário do Radar do Mercado em HTML para e-mail.
 
-Uso: python3 tools/newsletter_diaria.py [index.html] [saida.html] [AAAA-MM-DD] [--semanal]
+Uso: python3 tools/newsletter_diaria.py [index.html] [saida.html] [AAAA-MM-DD] [--semanal] [--curto]
 Lê os dados do index.html (NEWS, PRICE, RA, LIC_UF, Boletim DSI, Condomínios, Preço Condomínio,
 Redes sociais, Inovação, Utilities e PDD) e escreve um HTML com
 estilos inline e bgcolor em cada bloco colorido (compatível com Outlook e Mail do iPhone).
@@ -10,7 +10,8 @@ Mesmo visual da edição Condomínios aprovada pelo Thiago. Nunca falar de telem
 import json, re, subprocess, sys, html, datetime as dt
 
 SEMANAL = "--semanal" in sys.argv  # versão semanal por e-mail (Boletim DSI semanal)
-sys.argv = [a for a in sys.argv if a != "--semanal"]
+CURTO = "--curto" in sys.argv  # e-mail curto: destaques + link para a edição completa no site (economiza tokens no envio)
+sys.argv = [a for a in sys.argv if a not in ("--semanal", "--curto")]
 
 SRC = sys.argv[1] if len(sys.argv) > 1 else "index.html"
 OUT = sys.argv[2] if len(sys.argv) > 2 else "/tmp/newsletter_diaria.html"
@@ -262,6 +263,14 @@ doc = f'''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta na
 assert "telemetr" not in doc.lower()
 if SEMANAL:
     doc = doc.replace("Boletim diário", "Boletim semanal")
+if CURTO:
+    url_ed = RADAR + "newsletter/" + HOJE.isoformat() + ".html"
+    ini = HOJE - dt.timedelta(days=6)
+    per = f"semana de {ini.strftime('%d/%m')} a {HOJE.strftime('%d/%m')}"
+    li_ = "".join(f'<tr><td valign="top" style="padding:8px 10px 8px 0;font:700 15px Arial,sans-serif;color:#D33100">{i+1}</td><td style="padding:8px 0;font:15px/1.5 Arial,sans-serif;color:#3d3d40">{t}</td></tr>' for i, t in enumerate(tres))
+    man = f'<p style="margin:18px 0 0;font:14px/1.5 Arial,sans-serif;color:#3d3d40"><b>Manchete:</b> {E(manchete["t"])}</p>' if manchete else ""
+    btn = lambda u, t, bg, fg: f'<a href="{u}" style="display:inline-block;margin:6px 8px 0 0;padding:12px 20px;border-radius:8px;background:{bg};color:{fg};font:700 14px Arial,sans-serif;text-decoration:none">{t}</a>'
+    doc = f'''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#F4F1EC"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#F4F1EC"><tr><td align="center" style="padding:24px 12px"><table role="presentation" width="600" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF" style="max-width:600px;width:100%;border-radius:12px"><tr><td bgcolor="#141414" style="background:#141414;padding:24px 30px;border-radius:12px 12px 0 0"><div style="font:700 12px Arial,sans-serif;letter-spacing:.08em;color:#F2B800;text-transform:uppercase">Radar do Mercado · Boletim DSI semanal</div><div style="font:700 22px Arial,sans-serif;color:#fff;margin-top:6px">{E(per)}</div></td></tr><tr><td style="padding:26px 30px"><p style="margin:0 0 14px;font:15px Arial,sans-serif;color:#141414">{("Olá, " + E(NOME) + "!") if NOME else "Olá!"}</p><p style="margin:0 0 12px;font:700 13px Arial,sans-serif;color:#8a8a8a;text-transform:uppercase">A semana em 3 pontos</p><table role="presentation" cellpadding="0" cellspacing="0">{li_}</table>{man}<div style="margin-top:22px">{btn(url_ed, "Ler o boletim completo", "#D33100", "#fff")}{btn(RADAR, "Abrir o Radar", "#141414", "#fff")}</div></td></tr><tr><td style="padding:0 30px 24px;font:11.5px/1.6 Arial,sans-serif;color:#8a8a8a">Você recebe este boletim às segundas porque se inscreveu no Radar do Mercado. Para sair, responda este e-mail pedindo o cancelamento.</td></tr></table></td></tr></table></body></html>'''
 open(OUT, "w").write(doc)
 print(OUT, len(doc), "manchete:", manchete["t"] if manchete else "-")
 if SEMANAL:
