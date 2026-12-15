@@ -1,7 +1,7 @@
-# Graph Report - RadarDoMercado  (2026-12-14)
+# Graph Report - RadarDoMercado  (2026-12-15)
 
 ## Corpus Check
-- 12 files · ~90,220 words
+- 12 files · ~90,383 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 2 file(s) not represented in the graph (top: (none) 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `63984c87`
+- Built from commit: `8b4fa8cb`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
