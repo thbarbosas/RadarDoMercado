@@ -143,7 +143,8 @@
     "status": "GOOD",
     "tempo_resposta": "7d 20h"
    }
-  ]
+  ],
+  "obs": "dado da coleta anterior"
  },
  "ultragaz": {
   "rotulo": "Ultragaz",
@@ -289,7 +290,8 @@
     "status": "GOOD",
     "tempo_resposta": "8d 18h"
    }
-  ]
+  ],
+  "obs": "dado da coleta anterior"
  },
  "consigaz-distribuidora-de-gas": {
   "rotulo": "Consigaz",
@@ -435,7 +437,8 @@
     "status": "GOOD",
     "tempo_resposta": "3d 4h"
    }
-  ]
+  ],
+  "obs": "dado da coleta anterior"
  },
  "copa-energia": {
   "rotulo": "Copa Energia",
@@ -581,7 +584,8 @@
     "status": "GOOD",
     "tempo_resposta": "15d 14h"
    }
-  ]
+  ],
+  "obs": "dado da coleta anterior"
  },
  "nacional-gas-butano-distribuidora": {
   "rotulo": "Nacional Gás",
@@ -727,7 +731,8 @@
     "status": "NOT_RECOMMENDED",
     "tempo_resposta": "76d 18h"
    }
-  ]
+  ],
+  "obs": "dado da coleta anterior"
  },
  "comgas": {
   "rotulo": "Comgás",
@@ -873,7 +878,8 @@
     "status": "REGULAR",
     "tempo_resposta": "15d 2h"
    }
-  ]
+  ],
+  "obs": "dado da coleta anterior"
  },
  "ceg-gas-natural-fenosa": {
   "rotulo": "Naturgy RJ",
@@ -1019,7 +1025,8 @@
     "status": "GOOD",
     "tempo_resposta": "1d 18h"
    }
-  ]
+  ],
+  "obs": "dado da coleta anterior"
  },
  "compagas-companhia-paranaense-de-gas": {
   "rotulo": "Compagas",
@@ -1165,6 +1172,7 @@
     "status": "GOOD",
     "tempo_resposta": "5d 9h"
    }
-  ]
+  ],
+  "obs": "dado da coleta anterior"
  }
 }
